@@ -45,8 +45,8 @@
   ],
   "web_accessible_resources": [],
   "options_ui": {
-    "page": "options/index.html",
-    "open_in_tab": false
+    "page": "content/index.html?options=1",
+    "open_in_tab": true
   },
   "incognito": "not_allowed",
   "minimum_chrome_version": "106"

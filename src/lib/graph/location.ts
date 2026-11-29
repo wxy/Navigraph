@@ -2,6 +2,8 @@ import { localDayRange } from './tree-day.js';
 
 export const GRAPH_PAGE = 'content/index.html';
 export const OCEAN_PAGE = 'ocean/index.html';
+export const OPEN_OPTIONS_PARAM = 'options';
+export const OPTIONS_ENTRY_PAGE = `${GRAPH_PAGE}?${OPEN_OPTIONS_PARAM}=1`;
 
 export function readHistoryDay(params: URLSearchParams): number | undefined {
   const value = params.get('day');

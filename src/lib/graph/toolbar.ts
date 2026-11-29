@@ -1,5 +1,6 @@
 import type { CalendarSessionSelector } from './CalendarSessionSelector.js';
 import { _ } from '../utils/i18n.js';
+import { OPEN_OPTIONS_PARAM, OPTIONS_ENTRY_PAGE } from './location.js';
 
 export const graphDateFormat = new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 
@@ -77,8 +78,25 @@ export function setupGraphOptions(): void {
   });
   frame.src = chrome.runtime.getURL('options/index.html?embedded=1');
 
-  button.addEventListener('click', () => {
+  const showOptions = () => {
+    if (dialog.open) return;
     if (!dialog.isConnected) document.body.append(dialog);
+    button.focus({ preventScroll: true });
     dialog.showModal();
+  };
+  button.addEventListener('click', showOptions);
+
+  const entryUrl = chrome.runtime.getURL(OPTIONS_ENTRY_PAGE);
+  chrome.runtime.onMessage.addListener((message, sender, respond) => {
+    if (message?.action !== 'openGraphOptions' || sender.url !== entryUrl) return;
+    showOptions();
+    respond(true);
   });
+
+  const url = new URL(location.href);
+  if (url.searchParams.get(OPEN_OPTIONS_PARAM) === '1') {
+    url.searchParams.delete(OPEN_OPTIONS_PARAM);
+    history.replaceState(history.state, '', url);
+    showOptions();
+  }
 }
