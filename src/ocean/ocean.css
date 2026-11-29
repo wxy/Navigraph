@@ -1,5 +1,11 @@
 * { box-sizing: border-box; }
 
+@font-face {
+  font-family: 'UnifrakturMaguntia';
+  src: url('fonts/UnifrakturMaguntia-Book.ttf') format('truetype');
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   color: #f2ecdc;
@@ -17,8 +23,8 @@ body {
   grid-template-rows: auto 1fr;
 }
 
-button, input, select { font: inherit; }
-button:not(:disabled), select:not(:disabled) { cursor: pointer; }
+button, input { font: inherit; }
+button:not(:disabled) { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 [hidden] { display: none !important; }
 
@@ -37,15 +43,6 @@ main {
   display: grid;
   min-width: 0;
   padding: 14px clamp(12px, 2vw, 32px) 18px;
-}
-
-#ocean-session {
-  border: 1px solid #a8c5ce35;
-  border-radius: 8px;
-  padding: 8px 10px;
-  color: inherit;
-  background: #142832;
-  min-height: 36px;
 }
 
 .chart {
@@ -96,6 +93,21 @@ main {
 }
 
 .map > canvas { z-index: 1; }
+#ocean-image {
+  opacity: 0;
+  pointer-events: auto;
+}
+#ocean-nameplate {
+  inset: auto auto 11px 12px;
+  width: min(288px, calc(100% - 24px));
+  height: auto;
+  z-index: 4;
+  opacity: 0;
+}
+#ocean-nameplate.visible { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  #ocean-nameplate { transition: opacity 180ms ease-out; }
+}
 #ocean-shallows { z-index: 0; }
 #ocean-islands { z-index: 2; }
 #ocean-piers, #ocean-ships, #ocean-ship-targets { z-index: 3; }
@@ -137,11 +149,14 @@ main {
 .ocean-ship-target[aria-current="true"] .ocean-ship-clock { box-shadow: 0 0 0 1px var(--accent); }
 
 #ocean-light {
+  --tint-angle: 148deg;
+  --tint-start: #10233c59;
+  --tint-end: #020e2d5e;
   position: absolute;
   z-index: 3;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(148deg, #10233c59, #020e2d5e);
+  background: linear-gradient(var(--tint-angle), var(--tint-start), var(--tint-end));
   opacity: var(--night, 0);
 }
 
@@ -247,31 +262,41 @@ main {
   mix-blend-mode: screen;
   opacity: var(--night, 0);
 }
-.island-name {
+.island-label {
   position: absolute;
   top: calc(100% + 3px);
   left: 50%;
   transform: translateX(-50%);
-  max-width: var(--label-width);
+  width: max-content;
+  max-inline-size: var(--label-width);
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: #061c29db;
+  text-align: center;
+}
+.island-label > span {
+  display: block;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  border-radius: 3px;
-  padding: 1px 4px;
-  background: #061c29db;
-  font: 650 11px/1.35 system-ui, sans-serif;
-  letter-spacing: .015em;
+}
+.island-name {
+  font: 700 12px/1.18 Georgia, 'Songti SC', serif;
+}
+.island-domain {
+  color: #aec2c6;
+  font: 500 9px/1.28 system-ui, sans-serif;
 }
 
-.island.major .island-name { font-size: 13px; }
-.island.continent .island-name {
+.island.major .island-name { font-size: 14px; }
+.island.continent .island-label {
   left: var(--coast-label-x);
   top: var(--coast-label-y);
 }
-.island.compact .island-name { visibility: hidden; }
+.island.compact .island-label { visibility: hidden; }
 .island:hover, .island:focus-visible, .island[aria-pressed="true"] { z-index: 1; }
-.island:is(:hover, :focus-visible, [aria-pressed="true"]) .island-name { visibility: visible; }
-.island[aria-pressed="true"] .island-name { color: var(--accent); }
+.island:is(:hover, :focus-visible, [aria-pressed="true"]) .island-label { visibility: visible; }
+.island[aria-pressed="true"] .island-label { color: var(--accent); }
 
 #ocean-status {
   position: absolute;
@@ -290,6 +315,13 @@ main {
   padding: 4px 8px;
   border-radius: 5px;
   background: #081d29ed;
+}
+
+#ocean-map > #recording-health {
+  position: absolute;
+  inset: calc(var(--sky-width) * .5 + 18px) 12px auto auto;
+  z-index: 5;
+  max-inline-size: calc(100% - 24px);
 }
 
 .playback {
@@ -342,10 +374,11 @@ main {
 .timeline-endpoints { display: flex; justify-content: space-between; color: var(--quiet); font-size: 11px; }
 .playback-options {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 4px 12px;
 }
-.music-option {
+.playback-toggle {
   display: flex;
   align-items: center;
   gap: 5px;
@@ -354,9 +387,7 @@ main {
   color: #c2d1d3;
   cursor: pointer;
 }
-.music-option input { accent-color: var(--accent); }
-.session-field { min-width: 0; }
-.session-field select { max-width: 230px; width: 100%; text-overflow: ellipsis; }
+.playback-toggle input { accent-color: var(--accent); }
 
 #ocean-port {
   position: absolute;
@@ -377,6 +408,7 @@ main {
 
 .port-heading { display: flex; align-items: center; gap: 8px; }
 .port-heading h2 { flex: 1; font-size: 14px; overflow-wrap: anywhere; margin: 0; }
+.port-heading small { display: block; color: var(--quiet); font-size: 11px; font-weight: 500; }
 #ocean-port-list, #ocean-visit { margin-top: 8px; }
 #ocean-port p { margin: 2px 0 8px; color: var(--quiet); font-size: 12px; }
 #ocean-port ol { list-style: none; padding: 0; margin: 0; }
@@ -401,5 +433,5 @@ main {
 
 @media (max-width: 740px) {
   .playback { grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 10px; }
-  .playback-options { grid-column: 1 / -1; justify-content: space-between; }
+  .playback-options { grid-column: 1 / -1; }
 }

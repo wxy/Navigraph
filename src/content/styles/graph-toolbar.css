@@ -37,6 +37,56 @@
   cursor: default;
 }
 
+.graph-options-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: min(780px, calc(100% - 32px));
+  block-size: min(740px, calc(100% - 32px));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border: 1px solid var(--color-border, #ddd);
+  border-radius: 12px;
+  background: var(--toolbar-bg, #fff);
+  color: var(--text-color, #333);
+  color-scheme: light;
+  font: 14px/1.5 system-ui, sans-serif;
+  box-shadow: 0 16px 48px rgb(0 0 0 / 25%);
+}
+
+[data-theme="dark"] .graph-options-dialog[open] {
+  color-scheme: dark;
+}
+
+.graph-options-dialog::backdrop {
+  background: rgb(15 23 42 / 45%);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.graph-options-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-block-end: 1px solid var(--color-border, #ddd);
+}
+
+.graph-options-heading h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.graph-options-dialog iframe {
+  flex: 1;
+  min-block-size: 0;
+  inline-size: 100%;
+  border: 0;
+}
+
 .graph-date-control {
   position: relative;
   inline-size: 188px;

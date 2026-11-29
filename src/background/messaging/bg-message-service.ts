@@ -1,5 +1,9 @@
 import { recordingHealth } from '../recording/health.js';
+import { openNavigraph } from '../lib/event-listeners.js';
+import { acknowledgeAnnouncement } from '../lib/whats-new.js';
+import { WHATS_NEW_PAGE } from '../../lib/whats-new.js';
 import { BackgroundMessages, BackgroundResponses } from '../../types/messages/background.js';
+import type { BaseResponse } from '../../types/messages/common.js';
 import { getSessionManager } from '../session/session-manager.js';
 import { enqueue } from '../lib/task-queue.js';
 import { getNavigationStorage } from '../store/navigation-storage.js';
@@ -53,8 +57,9 @@ export class BackgroundMessageService extends BaseMessageService<'background'> {
           sendResponse({ success: false, error: error instanceof Error ? error.message : String(error), requestId: message?.requestId });
         }
       };
-      // Health remains readable while initialization is pending or has failed.
-      void (message.action === 'getRecordingHealth' ? handle() : enqueue(handle)).catch(error => {
+      // These actions do not need the recording database or its work queue.
+      const independent = message.action === 'getRecordingHealth' || message.action === 'acknowledgeWhatsNew';
+      void (independent ? handle() : enqueue(handle)).catch(error => {
         sendResponse({ success: false, error: error instanceof Error ? error.message : String(error), requestId: message?.requestId });
       });
       return true;
@@ -67,8 +72,12 @@ export class BackgroundMessageService extends BaseMessageService<'background'> {
     const extensionPages = ['content/index.html', 'options/index.html'].map(path => chrome.runtime.getURL(path));
     const senderUrl = sender.url || '';
     const senderPage = senderUrl.split(/[?#]/)[0];
+    if (message.action === 'acknowledgeWhatsNew') {
+      if (senderPage !== chrome.runtime.getURL(WHATS_NEW_PAGE)) throw new Error('Action not permitted');
+      return;
+    }
     if (senderPage === chrome.runtime.getURL('ocean/index.html')) {
-      if (['getOceanDay', 'getSessions'].includes(message.action)) return;
+      if (['getOceanDay', 'getSessions', 'getRecordingHealth'].includes(message.action)) return;
       if (message.action === 'getTreeNodes' && Array.isArray(message.ids) && message.ids.length === 1) return;
     }
     const privileged = extensionPages.includes(senderPage);
@@ -145,6 +154,11 @@ export const registerAllBackgroundHandlers = (): void => {
     const ctx = messageService.createMessageContext(message, sender, respond);
     ctx.success({ health: recordingHealth.get() });
     return false;
+  });
+  messageService.registerHandler<BackgroundMessages.AcknowledgeWhatsNewRequest, BaseResponse>('acknowledgeWhatsNew', (message, sender, respond) => {
+    const ctx = messageService.createMessageContext(message, sender, respond);
+    void acknowledgeAnnouncement().then(openNavigraph).then(() => ctx.success({})).catch(error => ctx.error(String(error)));
+    return true;
   });
   registerTabHandlers(messageService);
   registerSettingsHandlers(messageService);

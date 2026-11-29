@@ -4,7 +4,7 @@
     "description": "扩展名称"
   },
   "appDescription": {
-    "message": "탐색 기록을 트리와 워터폴에서 살펴보세요. 날짜나 세션을 선택해 방문 순서와 페이지의 연결을 확인할 수 있습니다.",
+    "message": "트리 뷰, 워터폴, 해도로 탐색 기록을 살펴보세요. 해도에서 사이트는 섬으로, 탭은 배로 표시됩니다.",
     "description": "扩展描述"
   },
   "background_message_service_not_initialized": {
@@ -5406,17 +5406,80 @@
     "message": "탐색 기록 재생",
     "description": "Sea chart"
   },
-  "ocean_session_filter": {
-    "message": "세션 선택",
-    "description": "Sea Chart playback"
+  "ocean_pier_lighthouse": {
+    "message": "등대 부두"
   },
-  "ocean_ship": {
-    "message": "배 {0}",
-    "description": "Sea chart"
+  "ocean_pier_crown": {
+    "message": "왕관 부두"
   },
-  "ocean_all_sessions": {
-    "message": "모든 세션",
-    "description": "Sea Chart playback"
+  "ocean_pier_whitecliff": {
+    "message": "흰 절벽 부두"
+  },
+  "ocean_pier_fort": {
+    "message": "요새 부두"
+  },
+  "ocean_pier_northgate": {
+    "message": "북문 부두"
+  },
+  "ocean_pier_customs": {
+    "message": "세관 부두"
+  },
+  "ocean_vessel_falcon": {
+    "message": "바다의 매"
+  },
+  "ocean_vessel_stag": {
+    "message": "황금 사슴"
+  },
+  "ocean_vessel_star": {
+    "message": "새벽별"
+  },
+  "ocean_vessel_wind": {
+    "message": "북풍"
+  },
+  "ocean_vessel_crown": {
+    "message": "은빛 왕관"
+  },
+  "ocean_vessel_fortuna": {
+    "message": "포르투나"
+  },
+  "ocean_vessel_elmo": {
+    "message": "성 엘모"
+  },
+  "ocean_vessel_westerly": {
+    "message": "서풍"
+  },
+  "ocean_vessel_petrel": {
+    "message": "바다제비"
+  },
+  "ocean_vessel_queen": {
+    "message": "바다의 여왕"
+  },
+  "ocean_vessel_trade": {
+    "message": "무역풍"
+  },
+  "ocean_vessel_albatross": {
+    "message": "앨버트로스"
+  },
+  "ocean_plate_named": {
+    "message": "{0}의 항해 기록"
+  },
+  "ocean_plate_mine": {
+    "message": "나의 항해 기록"
+  },
+  "options_ocean_author": {
+    "message": "해도 서명"
+  },
+  "options_ocean_author_help": {
+    "message": "서명은 이 브라우저에 저장되며 해도 이미지에 표시됩니다. 비워 두면 ‘나의 항해 기록’이 표시됩니다."
+  },
+  "ocean_vessel_name": {
+    "message": "{0}호"
+  },
+  "ocean_vessel_name_repeat": {
+    "message": "{0} {1}호"
+  },
+  "ocean_loop": {
+    "message": "반복 재생"
   },
   "ocean_music": {
     "message": "배경 음악",
@@ -5438,14 +5501,6 @@
     "message": "최근 탐색 기록 {0}개를 표시합니다.",
     "description": "Sea chart"
   },
-  "ocean_dock": {
-    "message": "선착장 {0}",
-    "description": "Sea chart"
-  },
-  "ocean_coastal_move": {
-    "message": "선착장 {0} → 선착장 {1}",
-    "description": "Sea chart"
-  },
   "ocean_surface_direction": {
     "message": "해수면이 움직이는 방향"
   },
@@ -5465,5 +5520,29 @@
   "ocean_underway": {
     "message": "배 {0}척 동시 항해 중",
     "description": "Ships moving at the same replay time"
+  },
+  "whats_new_title": {
+    "message": "새로운 기능"
+  },
+  "whats_new_history": {
+    "message": "업데이트 기록"
+  },
+  "whats_new_action_title": {
+    "message": "Navigraph · 중요 업데이트"
+  },
+  "whats_new_ocean_intro": {
+    "message": "브라우징 기록이 항해 지도가 됩니다. 각 웹사이트는 섬, 각 탭은 배가 됩니다."
+  },
+  "whats_new_ocean_replay": {
+    "message": "하루의 기록을 재생하고 섬이나 배를 클릭해 방문 세부 정보를 확인할 수 있습니다."
+  },
+  "whats_new_ocean_save": {
+    "message": "바다를 마우스 오른쪽 버튼으로 클릭해 현재 지도를 복사하거나 저장할 수 있습니다."
+  },
+  "whats_new_continue": {
+    "message": "Navigraph 열기"
+  },
+  "whats_new_continue_failed": {
+    "message": "Navigraph를 열 수 없습니다. 다시 시도해 주세요."
   }
 }

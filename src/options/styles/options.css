@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --primary-color: #4a6ee0;
   --primary-hover: #3a5ec0;
   --secondary-color: #6c757d;
@@ -15,6 +16,7 @@
 
 /* 暗黑模式变量 */
 [data-theme="dark"] {
+  color-scheme: dark;
   --background-color: #1a1d21;
   --card-bg: #272b33;
   --text-color: #e0e0e0;
@@ -334,11 +336,14 @@ input[type="range"]::-webkit-slider-thumb {
 
 footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 15px;
   margin-top: auto;
   padding: 20px 0;
 }
+
+#whats-new-link { text-align: center; text-decoration: none; }
 
 .btn {
   padding: 10px 20px;
@@ -439,6 +444,39 @@ footer {
   .btn {
     width: 100%;
   }
+}
+
+.options-embedded .container {
+  block-size: 100vh;
+  min-height: 0;
+  padding: 12px 16px 0;
+}
+
+.options-embedded header {
+  display: none;
+}
+
+.options-embedded .tabs,
+.options-embedded footer {
+  flex-shrink: 0;
+}
+
+.options-embedded main {
+  min-block-size: 0;
+  margin: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.options-embedded footer {
+  flex-direction: row;
+  gap: 8px;
+  padding: 12px 0;
+}
+
+.options-embedded footer .btn {
+  width: auto;
+  padding: 8px 12px;
 }
 
 /* 重新加载提示样式 */

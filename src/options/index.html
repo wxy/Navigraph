@@ -48,6 +48,11 @@
               <div class="description" data-i18n="options_desc_default_view">没有在链接中指定视图时使用；手动切换会保留当前页面的选择。</div>
             </div>
             <div class="setting-group">
+              <label for="ocean-chart-author" data-i18n="options_ocean_author">航海图署名</label>
+              <input id="ocean-chart-author" name="ocean-chart-author" type="text" maxlength="24" autocomplete="off" aria-describedby="ocean-author-help">
+              <div id="ocean-author-help" class="description" data-i18n="options_ocean_author_help">署名保存在此浏览器中，并随航海图图片显示。留空时显示「我的航海轨迹」。</div>
+            </div>
+            <div class="setting-group">
               <label for="force-language" data-i18n="options_label_force_language">强制使用语言：</label>
               <select id="force-language">
                 <option value="system" data-i18n="options_option_follow_system">跟随系统</option>
@@ -175,6 +180,7 @@
       <button id="save-btn" class="btn primary" data-i18n="options_btn_save">保存设置</button>
       <button id="reset-btn" class="btn secondary" data-i18n="options_btn_reset">恢复默认值</button>
       <button id="help-btn" class="btn help" data-i18n="options_btn_help">帮助</button>
+      <a id="whats-new-link" class="btn secondary" href="../whats-new/index.html" target="_blank" rel="noopener" data-i18n="whats_new_history" hidden>更新记录</a>
     </footer>
 
     <div id="notification" class="notification hidden" data-i18n="options_notify_saved">设置已保存</div>

@@ -7,17 +7,11 @@ export interface OceanDayNode {
   sessionId: string;
   site: string;
   page: number;
-}
-
-export interface OceanDaySession {
-  id: string;
-  firstVisit: number;
-  title?: string;
+  tabClosed?: true;
 }
 
 export interface OceanDay {
   start: number;
   nodes: OceanDayNode[];
-  sessions: OceanDaySession[];
   truncated: boolean;
 }

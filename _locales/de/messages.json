@@ -4,7 +4,7 @@
     "description": "扩展名称"
   },
   "appDescription": {
-    "message": "Browserverlauf als Baum oder Wasserfall ansehen. Besuche nach Datum oder Sitzung öffnen und filtern.",
+    "message": "Browserverlauf als Baum, Wasserfall oder Seekarte ansehen. Spielen Sie die Besuche eines Tages ab.",
     "description": "扩展描述"
   },
   "background_message_service_not_initialized": {
@@ -5406,17 +5406,80 @@
     "message": "Navigation wiedergeben",
     "description": "Sea chart"
   },
-  "ocean_session_filter": {
-    "message": "Sitzung auswählen",
-    "description": "Sea Chart playback"
+  "ocean_pier_lighthouse": {
+    "message": "Leuchtturmkai"
   },
-  "ocean_ship": {
-    "message": "Schiff {0}",
-    "description": "Sea chart"
+  "ocean_pier_crown": {
+    "message": "Kronenkai"
   },
-  "ocean_all_sessions": {
-    "message": "Alle Sitzungen",
-    "description": "Sea Chart playback"
+  "ocean_pier_whitecliff": {
+    "message": "Weißklippenkai"
+  },
+  "ocean_pier_fort": {
+    "message": "Festungskai"
+  },
+  "ocean_pier_northgate": {
+    "message": "Nordtorkai"
+  },
+  "ocean_pier_customs": {
+    "message": "Zollkai"
+  },
+  "ocean_vessel_falcon": {
+    "message": "Seefalke"
+  },
+  "ocean_vessel_stag": {
+    "message": "Goldener Hirsch"
+  },
+  "ocean_vessel_star": {
+    "message": "Morgenstern"
+  },
+  "ocean_vessel_wind": {
+    "message": "Nordwind"
+  },
+  "ocean_vessel_crown": {
+    "message": "Silberkrone"
+  },
+  "ocean_vessel_fortuna": {
+    "message": "Fortuna"
+  },
+  "ocean_vessel_elmo": {
+    "message": "Sankt Elmo"
+  },
+  "ocean_vessel_westerly": {
+    "message": "Westwind"
+  },
+  "ocean_vessel_petrel": {
+    "message": "Sturmvogel"
+  },
+  "ocean_vessel_queen": {
+    "message": "Königin der See"
+  },
+  "ocean_vessel_trade": {
+    "message": "Passat"
+  },
+  "ocean_vessel_albatross": {
+    "message": "Albatros"
+  },
+  "ocean_plate_named": {
+    "message": "Seereise von {0}"
+  },
+  "ocean_plate_mine": {
+    "message": "Meine Seereise"
+  },
+  "options_ocean_author": {
+    "message": "Signatur der Seekarte"
+  },
+  "options_ocean_author_help": {
+    "message": "Die Signatur wird in diesem Browser gespeichert und erscheint auf exportierten Seekarten. Ist sie leer, steht dort „Meine Seereise“."
+  },
+  "ocean_vessel_name": {
+    "message": "{0}"
+  },
+  "ocean_vessel_name_repeat": {
+    "message": "{0} {1}"
+  },
+  "ocean_loop": {
+    "message": "Wiederholen"
   },
   "ocean_music": {
     "message": "Hintergrundmusik",
@@ -5438,14 +5501,6 @@
     "message": "Die letzten {0} Navigationseinträge werden angezeigt.",
     "description": "Sea chart"
   },
-  "ocean_dock": {
-    "message": "Anleger {0}",
-    "description": "Sea chart"
-  },
-  "ocean_coastal_move": {
-    "message": "Anleger {0} → Anleger {1}",
-    "description": "Sea chart"
-  },
   "ocean_surface_direction": {
     "message": "Bewegungsrichtung der Wasseroberfläche"
   },
@@ -5465,5 +5520,29 @@
   "ocean_underway": {
     "message": "{0} Schiffe gleichzeitig unterwegs",
     "description": "Ships moving at the same replay time"
+  },
+  "whats_new_title": {
+    "message": "Neuigkeiten"
+  },
+  "whats_new_history": {
+    "message": "Versionshinweise"
+  },
+  "whats_new_action_title": {
+    "message": "Navigraph · Wichtiges Update verfügbar"
+  },
+  "whats_new_ocean_intro": {
+    "message": "Der Browserverlauf wird zur Seekarte. Jede Website ist eine Insel, jeder Tab ein Schiff."
+  },
+  "whats_new_ocean_replay": {
+    "message": "Spiele einen Tag ab und klicke auf eine Insel oder ein Schiff, um die Besuchsdetails zu sehen."
+  },
+  "whats_new_ocean_save": {
+    "message": "Klicke mit der rechten Maustaste auf das Meer, um die aktuelle Seekarte zu kopieren oder zu speichern."
+  },
+  "whats_new_continue": {
+    "message": "Navigraph öffnen"
+  },
+  "whats_new_continue_failed": {
+    "message": "Navigraph konnte nicht geöffnet werden. Bitte versuche es erneut."
   }
 }

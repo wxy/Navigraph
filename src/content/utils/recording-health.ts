@@ -4,17 +4,19 @@ import type { BaseMessage, BaseResponse, MessageHandler } from '../../types/mess
 import { registerHandler, unregisterHandler } from '../messaging/content-message-service.js';
 
 /** Pushes are hints only; status always comes from the privileged background read. */
-export function setupRecordingHealth(): void {
+export function setupRecordingHealth(container = document.body): void {
   const status = document.createElement('div');
   status.id = 'recording-health';
   status.setAttribute('role', 'status');
   status.setAttribute('aria-live', 'polite');
   Object.assign(status.style, {
-    position: 'fixed', bottom: '38px', left: '12px', right: '12px', zIndex: '1000',
     padding: '8px 12px', borderRadius: '6px', fontSize: '13px', pointerEvents: 'none'
   });
+  if (container === document.body) Object.assign(status.style, {
+    position: 'fixed', bottom: '38px', left: '12px', right: '12px', zIndex: '1000',
+  });
   status.hidden = true;
-  document.body.appendChild(status);
+  container.appendChild(status);
   let generation = 0;
   const refresh = () => {
     const current = ++generation;

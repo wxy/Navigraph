@@ -1,5 +1,6 @@
 import type { CalendarSessionSelector } from './CalendarSessionSelector.js';
 import { _ } from '../utils/i18n.js';
+import { OPEN_OPTIONS_PARAM, OPTIONS_ENTRY_PAGE } from './location.js';
 
 export const graphDateFormat = new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 
@@ -49,10 +50,53 @@ export function setupGraphCalendar(selector: CalendarSessionSelector, today: () 
 }
 
 export function setupGraphOptions(): void {
-  document.getElementById('graph-options')!.addEventListener('click', () => {
-    chrome.runtime.openOptionsPage(() => {
-      const error = chrome.runtime.lastError;
-      if (error) console.error('Unable to open Navigraph options', error.message);
+  const button = document.getElementById('graph-options')!;
+  button.setAttribute('aria-haspopup', 'dialog');
+  const dialog = document.createElement('dialog');
+  dialog.className = 'graph-options-dialog';
+  dialog.setAttribute('aria-labelledby', 'graph-options-title');
+  dialog.innerHTML = `
+    <form method="dialog" class="graph-options-heading">
+      <h2 id="graph-options-title"></h2>
+      <button class="graph-button" type="submit" autofocus></button>
+    </form>
+    <iframe></iframe>
+  `;
+  const title = _('graph_toolbar_options', '选项');
+  dialog.querySelector('h2')!.textContent = title;
+  dialog.querySelector('button')!.textContent = _('content_close', '关闭');
+  const frame = dialog.querySelector('iframe')!;
+  frame.title = title;
+  frame.addEventListener('load', () => {
+    // Escape in the settings document does not reach the enclosing dialog.
+    frame.contentDocument?.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !event.defaultPrevented && !event.isComposing) {
+        event.preventDefault();
+        dialog.close();
+      }
     });
   });
+  frame.src = chrome.runtime.getURL('options/index.html?embedded=1');
+
+  const showOptions = () => {
+    if (dialog.open) return;
+    if (!dialog.isConnected) document.body.append(dialog);
+    button.focus({ preventScroll: true });
+    dialog.showModal();
+  };
+  button.addEventListener('click', showOptions);
+
+  const entryUrl = chrome.runtime.getURL(OPTIONS_ENTRY_PAGE);
+  chrome.runtime.onMessage.addListener((message, sender, respond) => {
+    if (message?.action !== 'openGraphOptions' || sender.url !== entryUrl) return;
+    showOptions();
+    respond(true);
+  });
+
+  const url = new URL(location.href);
+  if (url.searchParams.get(OPEN_OPTIONS_PARAM) === '1') {
+    url.searchParams.delete(OPEN_OPTIONS_PARAM);
+    history.replaceState(history.state, '', url);
+    showOptions();
+  }
 }

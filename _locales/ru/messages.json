@@ -4,7 +4,7 @@
     "description": "扩展名称"
   },
   "appDescription": {
-    "message": "Просматривайте историю в виде дерева и временной диаграммы. Выбирайте дату или сессию и фильтруйте посещения.",
+    "message": "Просматривайте историю в виде дерева, водопада или морской карты. Воспроизводите переходы за день.",
     "description": "扩展描述"
   },
   "background_message_service_not_initialized": {
@@ -5406,17 +5406,80 @@
     "message": "Воспроизвести навигацию",
     "description": "Sea chart"
   },
-  "ocean_session_filter": {
-    "message": "Выбрать сеанс",
-    "description": "Sea Chart playback"
+  "ocean_pier_lighthouse": {
+    "message": "Причал маяка"
   },
-  "ocean_ship": {
-    "message": "Корабль {0}",
-    "description": "Sea chart"
+  "ocean_pier_crown": {
+    "message": "Причал Короны"
   },
-  "ocean_all_sessions": {
-    "message": "Все сеансы",
-    "description": "Sea Chart playback"
+  "ocean_pier_whitecliff": {
+    "message": "Причал Белых скал"
+  },
+  "ocean_pier_fort": {
+    "message": "Крепостной причал"
+  },
+  "ocean_pier_northgate": {
+    "message": "Причал Северных ворот"
+  },
+  "ocean_pier_customs": {
+    "message": "Таможенный причал"
+  },
+  "ocean_vessel_falcon": {
+    "message": "Морской сокол"
+  },
+  "ocean_vessel_stag": {
+    "message": "Золотой олень"
+  },
+  "ocean_vessel_star": {
+    "message": "Утренняя звезда"
+  },
+  "ocean_vessel_wind": {
+    "message": "Северный ветер"
+  },
+  "ocean_vessel_crown": {
+    "message": "Серебряная корона"
+  },
+  "ocean_vessel_fortuna": {
+    "message": "Фортуна"
+  },
+  "ocean_vessel_elmo": {
+    "message": "Святой Эльм"
+  },
+  "ocean_vessel_westerly": {
+    "message": "Западный ветер"
+  },
+  "ocean_vessel_petrel": {
+    "message": "Качурка"
+  },
+  "ocean_vessel_queen": {
+    "message": "Королева морей"
+  },
+  "ocean_vessel_trade": {
+    "message": "Пассат"
+  },
+  "ocean_vessel_albatross": {
+    "message": "Альбатрос"
+  },
+  "ocean_plate_named": {
+    "message": "Плавание · {0}"
+  },
+  "ocean_plate_mine": {
+    "message": "Моё плавание"
+  },
+  "options_ocean_author": {
+    "message": "Подпись на морской карте"
+  },
+  "options_ocean_author_help": {
+    "message": "Подпись хранится в этом браузере и добавляется к изображениям карты. Если поле оставить пустым, отобразится «Моё плавание»."
+  },
+  "ocean_vessel_name": {
+    "message": "{0}"
+  },
+  "ocean_vessel_name_repeat": {
+    "message": "{0} {1}"
+  },
+  "ocean_loop": {
+    "message": "Повторять"
   },
   "ocean_music": {
     "message": "Фоновая музыка",
@@ -5438,14 +5501,6 @@
     "message": "Показаны последние {0} записей навигации.",
     "description": "Sea chart"
   },
-  "ocean_dock": {
-    "message": "Причал {0}",
-    "description": "Sea chart"
-  },
-  "ocean_coastal_move": {
-    "message": "Причал {0} → Причал {1}",
-    "description": "Sea chart"
-  },
   "ocean_surface_direction": {
     "message": "Направление движения поверхности моря"
   },
@@ -5465,5 +5520,29 @@
   "ocean_underway": {
     "message": "{0} кораблей в пути",
     "description": "Ships moving at the same replay time"
+  },
+  "whats_new_title": {
+    "message": "Что нового"
+  },
+  "whats_new_history": {
+    "message": "История обновлений"
+  },
+  "whats_new_action_title": {
+    "message": "Navigraph · Важное обновление"
+  },
+  "whats_new_ocean_intro": {
+    "message": "Превратите историю посещений в морскую карту. Каждый сайт становится островом, а каждая вкладка — кораблём."
+  },
+  "whats_new_ocean_replay": {
+    "message": "Воспроизведите день и нажмите на остров или корабль, чтобы увидеть сведения о посещениях."
+  },
+  "whats_new_ocean_save": {
+    "message": "Щёлкните по морю правой кнопкой мыши, чтобы скопировать или сохранить текущую карту."
+  },
+  "whats_new_continue": {
+    "message": "Открыть Navigraph"
+  },
+  "whats_new_continue_failed": {
+    "message": "Не удалось открыть Navigraph. Попробуйте ещё раз."
   }
 }

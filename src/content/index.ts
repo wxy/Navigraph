@@ -3,19 +3,44 @@
  * 主入口文件
  */
 
-import { graphViewUrl, readHistoryDay } from '../lib/graph/location.js';
+import { GRAPH_PAGE, OCEAN_PAGE, OPEN_OPTIONS_PARAM, OPTIONS_ENTRY_PAGE, graphViewUrl, readHistoryDay } from '../lib/graph/location.js';
 import type { NavigraphSettings } from '../lib/settings/types.js';
 import { validView } from './utils/display-settings.js';
 
 function openDefaultOceanView(settings: NavigraphSettings): boolean {
   const params = new URLSearchParams(location.search);
   if (settings.defaultView !== 'ocean' || validView(params.get('view'))) return false;
-  location.replace(graphViewUrl('ocean', readHistoryDay(params)).href);
+  const url = graphViewUrl('ocean', readHistoryDay(params));
+  if (params.get(OPEN_OPTIONS_PARAM) === '1') url.searchParams.set(OPEN_OPTIONS_PARAM, '1');
+  location.replace(url.href);
+  return true;
+}
+
+async function openOptionsInExistingGraph(): Promise<boolean> {
+  const entry = await chrome.tabs.getCurrent();
+  if (entry?.id === undefined) return false;
+
+  const pages = [GRAPH_PAGE, OCEAN_PAGE].map(page => chrome.runtime.getURL(page));
+  const tabs = await chrome.tabs.query({ windowId: entry.windowId });
+  const graph = tabs.find(tab => tab.id !== entry.id && tab.url && pages.includes(tab.url.split(/[?#]/, 1)[0]));
+  if (graph?.id === undefined) return false;
+
+  try {
+    const opened = await chrome.tabs.sendMessage(graph.id, { action: 'openGraphOptions' }, { frameId: 0 });
+    if (opened !== true) return false;
+    await chrome.tabs.update(graph.id, { active: true });
+  } catch {
+    // A loading or discarded graph may have no dialog to receive the request.
+    return false;
+  }
+  await chrome.tabs.remove(entry.id);
   return true;
 }
 
 // 使用立即执行的异步函数闭包
 (async function() {
+  if (location.href === chrome.runtime.getURL(OPTIONS_ENTRY_PAGE) && await openOptionsInExistingGraph()) return;
+
   // 用于控制页面活动事件频率的变量
   let lastActivityTime = 0;
   const MIN_ACTIVITY_INTERVAL = 5000; // 最少5秒触发一次

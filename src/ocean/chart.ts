@@ -60,7 +60,7 @@ export class OceanChart {
   private berths = new Map<Dock, Berth>();
   private courses = new Map<string, Course | null>();
   private waterways?: Waterways;
-  private seaLife: ReturnType<typeof placeSeaLife> = [];
+  private seaLife: ReturnType<typeof placeSeaLife>['details'] = [];
   private seaSeed = Math.floor(Math.random() * 2 ** 32);
   private wakeBrushes?: HTMLCanvasElement[];
   private shallows: ShallowWater;
@@ -100,7 +100,7 @@ export class OceanChart {
     new ResizeObserver(() => this.layout()).observe(map);
   }
 
-  setHistory(islands: Island[]): void {
+  setHistory(islands: Island[], keepLayout = false): void {
     this.islands = islands;
     this.selectedIsland = undefined;
     this.selectedShip = undefined;
@@ -118,17 +118,27 @@ export class OceanChart {
       button.type = 'button';
       button.className = 'island';
       button.dataset.index = String(index);
-      button.setAttribute('aria-label', island.site);
+      const title = island.name === island.site ? island.site : `${island.name} · ${island.site}`;
+      button.setAttribute('aria-label', title);
       button.setAttribute('aria-pressed', 'false');
-      button.title = island.site;
+      button.title = title;
       const art = document.createElement('span');
       art.className = 'island-art';
       const town = document.createElement('span');
       town.className = 'island-town';
+      const label = document.createElement('span');
+      label.className = 'island-label';
       const name = document.createElement('span');
       name.className = 'island-name';
-      name.textContent = island.site;
-      button.append(art, town, name);
+      name.textContent = island.name;
+      label.append(name);
+      if (island.name !== island.site) {
+        const domain = document.createElement('span');
+        domain.className = 'island-domain';
+        domain.textContent = island.site;
+        label.append(domain);
+      }
+      button.append(art, town, label);
       const shallow = document.createElement('img');
       shallow.className = 'ocean-shallow-patch';
       shallow.alt = '';
@@ -142,7 +152,7 @@ export class OceanChart {
     this.islandLayer.replaceChildren(islandsFragment);
     this.shallowLayer.replaceChildren(shallowsFragment);
     this.pierLayer.replaceChildren(piersFragment);
-    this.layout();
+    this.layout(keepLayout);
   }
 
   selectIsland(island?: Island): void {
@@ -164,6 +174,7 @@ export class OceanChart {
     if (this.selectedShip) this.shipTargets.get(this.selectedShip)?.button.removeAttribute('aria-current');
     this.selectedShip = ship;
     if (ship) this.shipTargets.get(ship)?.button.setAttribute('aria-current', 'true');
+    this.drawShips();
   }
 
   shipButton(ship?: Ship): HTMLButtonElement | undefined {
@@ -180,9 +191,10 @@ export class OceanChart {
     this.drawShips();
   }
 
-  private layout(): void {
+  private layout(keepLayout = false): void {
     const { clientWidth: width, clientHeight: height } = this.map;
     if (!width || !height) return;
+    const previous = keepLayout && width === this.width && height === this.height ? this.land : undefined;
     this.width = width;
     this.height = height;
     const pixels = Math.min(devicePixelRatio, 2);
@@ -191,7 +203,7 @@ export class OceanChart {
       canvas.height = Math.round(height * pixels);
       canvas.getContext('2d')!.setTransform(pixels, 0, 0, pixels, 0, 0);
     }
-    this.land = placeIslands(this.islands, width, height);
+    this.land = placeIslands(this.islands, width, height, previous);
     this.berths = new Map(this.land.flatMap(({ berths }) => [...berths]));
     this.courses.clear();
     for (const { island, obstacle, sprite, town, harbor, berths, continent, large, compact, labelWidth } of this.land) {
@@ -229,8 +241,10 @@ export class OceanChart {
       docks.append(makePier(harbor, true));
       piers.replaceChildren(docks);
     }
-    this.waterways = new Waterways(this.land.map(({ obstacle }) => obstacle), width, height);
-    this.seaLife = placeSeaLife(this.waterways, width, height, this.seaSeed);
+    const islands = this.land.map(({ obstacle }) => obstacle);
+    const { details, reefs } = placeSeaLife(new Waterways(islands, width, height), width, height, this.seaSeed);
+    this.waterways = new Waterways([...islands, ...reefs], width, height);
+    this.seaLife = details;
     this.applyIslandVisibility();
     this.drawWater();
     this.drawShips();
@@ -296,23 +310,16 @@ export class OceanChart {
     return { ...berth.slips.get(arrival.ship)!, angle };
   }
 
-  private launchPose({ ship, previous }: Arrival): Pose {
-    const departure = previous!;
-    if (departure.ship === ship) return this.mooredPose(departure);
-    const berth = this.berths.get(departure.dock)!;
-    return { ...berth.slips.get(ship)!, angle: berth.angle };
-  }
-
   private shipPose({ arrival, fraction }: ShipPosition): Pose {
     if (fraction === undefined) return this.mooredPose(arrival);
     const course = this.courseFor(arrival);
-    if (!course) return this.launchPose(arrival);
+    if (!course) return this.mooredPose(arrival.previous!);
     const progress = easeTravel(fraction);
     const position = coursePosition(course, progress);
     const traveled = progress * course.length;
     const turnDistance = Math.min(CAST_OFF_DISTANCE, course.length * .4);
     if (traveled < turnDistance) {
-      const { angle } = this.launchPose(arrival);
+      const { angle } = this.mooredPose(arrival.previous!);
       // Keep the turn direction consistent when departing opposite the moored heading.
       const forward = coursePosition(course, 0).angle;
       const turn = shortestTurn(forward - angle) + shortestTurn(position.angle - forward);
@@ -328,7 +335,7 @@ export class OceanChart {
     const ships = this.fleet.flatMap(position => {
       const { arrival, timestamp, parked, fraction } = position;
       const underway = fraction !== undefined;
-      const opacity = underway ? 1 : this.islandOpacity(arrival.island);
+      const opacity = underway ? 1 : position.opacity * this.islandOpacity(arrival.island);
       return opacity ? [{ position: this.shipPose(position), arrival, timestamp, underway, parked, opacity }] : [];
     });
     const priority = ({ underway, parked }: typeof ships[number]) => underway ? 2 : parked ? 0 : 1;
@@ -350,7 +357,8 @@ export class OceanChart {
         this.clocks.set(ship, clock);
       }
       ctx.globalAlpha = opacity * (underway ? 1 : parked ? .61 : .76);
-      const clockBox = addClock(ctx, position, clock.label, Math.max(12, 14 * scale), occupied, this.width, this.height);
+      const label = ship === this.selectedShip ? `${ship.name} · ${clock.label}` : clock.label;
+      const clockBox = addClock(ctx, position, label, Math.max(12, 14 * scale), occupied, this.width, this.height);
       this.positionShipTarget(arrival, position, clockBox, priority(vessel));
       visible.add(ship);
     }
@@ -370,6 +378,7 @@ export class OceanChart {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'ocean-ship-target';
+      button.title = ship.name;
       if (this.selectedShip === ship) button.setAttribute('aria-current', 'true');
       const clockTarget = document.createElement('span');
       clockTarget.className = 'ocean-ship-clock';
@@ -384,7 +393,7 @@ export class OceanChart {
     const { button, clockTarget } = target;
     if (changed) {
       target.arrival = arrival;
-      button.setAttribute('aria-label', `${_('ocean_visit_details', '访问详情')} · ${_('ocean_ship', '船 {0}', ship.number)} · ${island.site}`);
+      button.setAttribute('aria-label', `${_('ocean_visit_details', '访问详情')} · ${ship.name} · ${island.name}`);
     }
     const x = Math.round(position.x);
     const y = Math.round(position.y);

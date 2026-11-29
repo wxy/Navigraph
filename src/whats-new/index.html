@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="whats_new_title">本次更新</title>
+  <link rel="stylesheet" href="whats-new.css">
+  <script type="module" src="whats-new.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="release"><img src="../images/logo-48.png" width="22" height="22" alt=""><span id="whats-new-version" translate="no"></span></p>
+      <h1 data-i18n="whats_new_title">本次更新</h1>
+    </header>
+
+    <div class="chart-preview" aria-hidden="true">
+      <img src="../images/ocean-wind.png" width="19" height="19" alt="">
+      <span class="preview-island"></span>
+      <span class="preview-island far-shore"></span>
+      <span class="preview-ship"></span>
+    </div>
+
+    <section aria-labelledby="whats-new-feature">
+      <h2 id="whats-new-feature" data-i18n="ocean_view">航海图</h2>
+      <p data-i18n="whats_new_ocean_intro">把浏览记录变成航海图。一个网站是一座岛，一个标签页是一艘船。</p>
+      <ul>
+        <li data-i18n="whats_new_ocean_replay">按天回放，点击岛屿或船只查看访问详情。</li>
+        <li data-i18n="whats_new_ocean_save">在海面点击右键，复制或保存当前航海图。</li>
+      </ul>
+    </section>
+
+    <button id="whats-new-continue" type="button" data-i18n="whats_new_continue">进入 Navigraph</button>
+    <p id="whats-new-status" role="status"></p>
+  </main>
+</body>
+</html>
