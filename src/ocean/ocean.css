@@ -317,6 +317,13 @@ main {
   background: #081d29ed;
 }
 
+#ocean-map > #recording-health {
+  position: absolute;
+  inset: calc(var(--sky-width) * .5 + 18px) 12px auto auto;
+  z-index: 5;
+  max-inline-size: calc(100% - 24px);
+}
+
 .playback {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;

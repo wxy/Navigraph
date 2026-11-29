@@ -47,7 +47,7 @@ export function siteHash(site: string): number {
   return hash >>> 0;
 }
 
-export function chartHistory(nodes: readonly OceanDayNode[], language: string) {
+export function chartHistory(nodes: readonly OceanDayNode[], language: string, previousIslands: readonly Island[] = []) {
   const dockNames = [
     _('ocean_pier_lighthouse', '灯塔码头'),
     _('ocean_pier_crown', '王冠码头'),
@@ -95,9 +95,12 @@ export function chartHistory(nodes: readonly OceanDayNode[], language: string) {
 
   const islands = new Map<string, Island>();
   const pageDocks = new Map<number, Dock>();
-  let dockId = 0;
+  // Keep dock assignments and route seeds stable while the current replay continues.
+  const previousBySite = new Map(previousIslands.map(island => [island.site, island]));
+  let dockId = previousIslands.reduce((last, island) => Math.max(last, ...island.docks.map(dock => dock.id)), 0);
   for (const [site, { stem, records, pages }] of sites) {
-    const scale = records >= 100 && pages.size >= 12 ? 'continent' : records >= 30 && pages.size >= 6 ? 'large' : 'small';
+    const previous = previousBySite.get(site);
+    const scale = previous?.scale ?? (records >= 100 && pages.size >= 12 ? 'continent' : records >= 30 && pages.size >= 6 ? 'large' : 'small');
     const island: Island = { site, name: islandName(site, stem, language), records, scale, docks: [], arrivals: [] };
     const limit = scale === 'continent' ? 6 : scale === 'large' ? 5 : 3;
     const nameOffset = siteHash(site) % dockNames.length;
@@ -105,7 +108,7 @@ export function chartHistory(nodes: readonly OceanDayNode[], language: string) {
     for (const page of pages) {
       const slot = assigned++ % limit;
       const dock = island.docks[slot] ?? {
-        id: ++dockId,
+        id: previous?.docks[slot]?.id ?? ++dockId,
         number: slot + 1,
         name: dockNames[(nameOffset + slot) % dockNames.length],
         island,

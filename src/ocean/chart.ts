@@ -100,7 +100,7 @@ export class OceanChart {
     new ResizeObserver(() => this.layout()).observe(map);
   }
 
-  setHistory(islands: Island[]): void {
+  setHistory(islands: Island[], keepLayout = false): void {
     this.islands = islands;
     this.selectedIsland = undefined;
     this.selectedShip = undefined;
@@ -152,7 +152,7 @@ export class OceanChart {
     this.islandLayer.replaceChildren(islandsFragment);
     this.shallowLayer.replaceChildren(shallowsFragment);
     this.pierLayer.replaceChildren(piersFragment);
-    this.layout();
+    this.layout(keepLayout);
   }
 
   selectIsland(island?: Island): void {
@@ -191,9 +191,10 @@ export class OceanChart {
     this.drawShips();
   }
 
-  private layout(): void {
+  private layout(keepLayout = false): void {
     const { clientWidth: width, clientHeight: height } = this.map;
     if (!width || !height) return;
+    const previous = keepLayout && width === this.width && height === this.height ? this.land : undefined;
     this.width = width;
     this.height = height;
     const pixels = Math.min(devicePixelRatio, 2);
@@ -202,7 +203,7 @@ export class OceanChart {
       canvas.height = Math.round(height * pixels);
       canvas.getContext('2d')!.setTransform(pixels, 0, 0, pixels, 0, 0);
     }
-    this.land = placeIslands(this.islands, width, height);
+    this.land = placeIslands(this.islands, width, height, previous);
     this.berths = new Map(this.land.flatMap(({ berths }) => [...berths]));
     this.courses.clear();
     for (const { island, obstacle, sprite, town, harbor, berths, continent, large, compact, labelWidth } of this.land) {

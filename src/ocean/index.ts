@@ -11,6 +11,8 @@ import { getSettingsService } from '../lib/settings/service.js';
 import { I18n, _ } from '../lib/utils/i18n.js';
 import type { BackgroundResponses } from '../types/messages/background.js';
 import type { SessionSummary } from '../types/session-types.js';
+import { registerHandler } from '../content/messaging/content-message-service.js';
+import { setupRecordingHealth } from '../content/utils/recording-health.js';
 import { getThemeManager } from '../content/utils/theme-manager.js';
 import { loadOceanArt } from './art.js';
 import { OceanChart } from './chart.js';
@@ -75,6 +77,7 @@ async function initialize(): Promise<void> {
   const visitStatus = document.getElementById('ocean-visit-status')!;
   const visitDetails = document.getElementById('ocean-visit-details')!;
   const map = document.getElementById('ocean-map')!;
+  setupRecordingHealth(map);
   const nameplate = document.querySelector<HTMLCanvasElement>('#ocean-nameplate')!;
   const surface = document.getElementById('ocean-surface')!;
   const tileSize = Number.parseFloat(getComputedStyle(map).getPropertyValue('--surface-period'));
@@ -199,13 +202,13 @@ async function initialize(): Promise<void> {
     if (Number.isFinite(music.duration) && music.duration > 0) music.currentTime = elapsed / 1000 % music.duration;
   }
 
-  function syncMusic(playing: boolean): void {
+  function syncMusic(playing: boolean, alignWithReplay = true): void {
     music.muted = !musicOption.checked;
-    if (!playing || !musicOption.checked) {
+    if (!playing || document.hidden || !musicOption.checked) {
       music.pause();
       return;
     }
-    positionMusic();
+    if (alignWithReplay) positionMusic();
     void music.play().catch(error => {
       if (error.name === 'AbortError') return;
       console.error('Unable to play the sea chart soundtrack', error);
@@ -250,7 +253,8 @@ async function initialize(): Promise<void> {
     else frame = requestAnimationFrame(tick);
   }
 
-  function showTimeline(arrivals: Arrival[], startAt?: number, keepPlaying = false): void {
+  function showTimeline(startAt?: number, keepPlaying = false): void {
+    const { arrivals, islands } = history;
     replay = prepareReplay(arrivals);
     describedIndex = -2;
     position.max = String(replay.duration);
@@ -259,6 +263,8 @@ async function initialize(): Promise<void> {
     const { timeRange } = replay;
     firstTime.textContent = timeRange ? timeFormat.format(timeRange.start) : '';
     lastTime.textContent = timeRange ? timeFormat.format(timeRange.end) : '';
+    // The controls can change the map's height, especially after a date switch.
+    chart.setHistory(islands, startAt !== undefined);
     const nextPosition = startAt === undefined ? replay.duration : Math.min(startAt, replay.duration);
     if (keepPlaying && !play.disabled) {
       elapsed = nextPosition;
@@ -370,12 +376,12 @@ async function initialize(): Promise<void> {
     const keepPlaying = preserve && frame !== undefined;
     const savedPosition = preserve && (keepPlaying || elapsed < replay.duration) ? elapsed : undefined;
     const openSite = preserve ? portIsland?.site : undefined;
-    history = chartHistory(nodes, language);
-    chart.setHistory(history.islands);
+    const keepLayout = savedPosition !== undefined;
+    history = chartHistory(nodes, language, keepLayout ? history.islands : undefined);
     counts.textContent = _('ocean_counts', '{0} 座岛 · {1} 艘船 · 跨岛 {2} 段 · 沿岸 {3} 段',
       history.islands.length.toLocaleString(), history.ships.length.toLocaleString(),
       history.voyages.toLocaleString(), history.coastalTrips.toLocaleString());
-    showTimeline(history.arrivals, savedPosition, keepPlaying);
+    showTimeline(savedPosition, keepPlaying);
     const stillOpen = openSite && history.islands.find(island => island.site === openSite);
     if (stillOpen) {
       const selection = selectedVisit;
@@ -422,9 +428,8 @@ async function initialize(): Promise<void> {
     dayData = undefined;
     renderNameplate();
     history = chartHistory([], language);
-    chart.setHistory([]);
-    showTimeline([]);
     counts.textContent = '';
+    showTimeline();
     status.hidden = false;
     status.classList.remove('limit');
     status.textContent = _('content_loading', '正在加载数据...');
@@ -548,15 +553,21 @@ async function initialize(): Promise<void> {
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      if (loopOption.checked) previousFrame = 0;
-      else pause();
-    } else if (dayData) scheduleRefresh();
+      if (loopOption.checked) {
+        previousFrame = 0;
+        syncMusic(false);
+      } else pause();
+      return;
+    }
+    syncMusic(frame !== undefined, false);
+    if (dayData) scheduleRefresh();
     else void load(requestedDay);
   });
   window.addEventListener('focus', scheduleRefresh);
   chrome.tabs.onRemoved.addListener(scheduleRefresh);
-  chrome.runtime.onMessage.addListener(message => {
-    if (message?.target === 'content' && message.action === 'refreshVisualization') scheduleRefresh();
+  registerHandler('refreshVisualization', (_message, sender) => {
+    if (sender.id === chrome.runtime.id) scheduleRefresh();
+    return false;
   });
   reducedMotion.addEventListener('change', draw);
   await load(initialDay);

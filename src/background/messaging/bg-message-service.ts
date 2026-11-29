@@ -68,7 +68,7 @@ export class BackgroundMessageService extends BaseMessageService<'background'> {
     const senderUrl = sender.url || '';
     const senderPage = senderUrl.split(/[?#]/)[0];
     if (senderPage === chrome.runtime.getURL('ocean/index.html')) {
-      if (['getOceanDay', 'getSessions'].includes(message.action)) return;
+      if (['getOceanDay', 'getSessions', 'getRecordingHealth'].includes(message.action)) return;
       if (message.action === 'getTreeNodes' && Array.isArray(message.ids) && message.ids.length === 1) return;
     }
     const privileged = extensionPages.includes(senderPage);

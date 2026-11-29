@@ -79,17 +79,21 @@ function islandRadius(size: number): number {
   return size * .50 + Math.min(9, size * .12);
 }
 
+function islandRandom(site: string): () => number {
+  let seed = Math.imul(siteHash(site), 1597334677) >>> 0;
+  return () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 2 ** 32;
+  };
+}
+
 function scatteredPoints(islands: readonly Island[], width: number, height: number, room: number, maxRecords: number): Point[] {
   const points: (Point & { radius: number })[] = [];
   const waterGap = Math.min(23, room * .16);
   for (const island of islands) {
     const radius = islandRadius(islandSize(island, room, maxRecords));
     const margin = radius + 12;
-    let seed = Math.imul(siteHash(island.site), 1597334677) >>> 0;
-    const random = () => {
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-      return seed / 2 ** 32;
-    };
+    const random = islandRandom(island.site);
     for (let attempt = 0; attempt < 70; attempt++) {
       const point = {
         x: margin + random() * (width - 2 * margin),
@@ -157,46 +161,96 @@ function islandPositions(islands: readonly Island[], left: number, width: number
   });
 }
 
-export function placeIslands(islands: readonly Island[], width: number, height: number) {
-  const continents = islands.filter(island => island.scale === 'continent').slice(0, width >= 1050 ? 2 : 1);
+interface IslandLand {
+  obstacle: WaterObstacle;
+  sprite: number;
+  continent: boolean;
+  large: boolean;
+  compact: boolean;
+  labelWidth: number;
+}
+
+function placeHarbor(island: Island, land: IslandLand, width: number, height: number, mainDock?: number) {
+  const { obstacle, sprite, continent, large } = land;
+  const { center, size } = obstacle;
+  const shoreline = (large ? LARGE_COASTS : COASTS)[sprite];
+  const coast = continent ? shoreline.filter(({ angle, radius }) => {
+    const shore = polar(center, radius * size, angle);
+    const gate = polar(center, obstacle.radius + 12, angle);
+    const intoMap = Math.cos(angle) * (center.x < 0 ? 1 : -1);
+    return intoMap > .46 && shore.x > 12 && shore.x < width - 12 && gate.y > 18 && gate.y < height - 18;
+  }) : shoreline;
+  const berths = new Map(island.docks.map(dock => [dock, mooring(dock, obstacle, coast)]));
+  const facingDocks = continent ? island.docks.filter(dock => {
+    const x = berths.get(dock)!.shore.x;
+    const margin = Math.min(78, size * .16) * .83;
+    return x >= margin && x <= width - margin;
+  }) : island.docks;
+  const port = island.docks.find(dock => dock.number === mainDock) ?? (facingDocks.length ? facingDocks : island.docks)
+    .reduce((best, dock) => dock.arrivals.length > best.arrivals.length ? dock : best);
+  const harbor = berths.get(port)!;
+  const town = townBehind(harbor, continent, sprite, width);
+  return { ...land, island, berths, harbor, town, mainDock: port.number };
+}
+
+type PlacedIsland = ReturnType<typeof placeHarbor>;
+
+function fitNewIsland(
+  site: string, center: Point, size: number, occupied: readonly PlacedIsland[], width: number, height: number,
+) {
+  const harborClearance = 18;
+  const clearance = ({ x, y }: Point) => occupied.reduce((nearest, { obstacle }) =>
+    Math.min(nearest, Math.hypot(x - obstacle.center.x, y - obstacle.center.y) - obstacle.radius),
+  Math.min(x, y, width - x, height - y)) - harborClearance;
+  const random = islandRandom(site);
+  const radius = islandRadius(size);
+  let room = clearance(center);
+  for (let attempt = 0; attempt < 70 && room < radius; attempt++) {
+    const candidate = { x: random() * width, y: random() * height };
+    const available = clearance(candidate);
+    if (available <= room) continue;
+    center = candidate;
+    room = available;
+  }
+  // A crowded chart can accept a smaller newcomer without shifting old ports.
+  return { center, size: room >= radius ? size : Math.max(4, room / .62) };
+}
+
+export function placeIslands(islands: readonly Island[], width: number, height: number, previous: readonly PlacedIsland[] = []) {
+  const bySite = new Map(islands.map(island => [island.site, island]));
+  const placed: PlacedIsland[] = [];
+  for (const land of previous) {
+    const island = bySite.get(land.island.site);
+    if (!island) continue;
+    placed.push(placeHarbor(island, land, width, height, land.mainDock));
+    bySite.delete(island.site);
+  }
+  const keepLand = placed.length > 0;
+  const newcomers = [...bySite.values()];
+  const continents = keepLand ? [] : newcomers.filter(island => island.scale === 'continent').slice(0, width >= 1050 ? 2 : 1);
   const continentCount = continents.length;
   const continentSize = Math.min(590, height * .91, width * .70);
   const padding = continentSize * .39 + 32;
   const shoreLeft = continentCount > 0 ? padding : 0;
   const openWidth = width - shoreLeft - (continentCount > 1 ? padding : 0);
-  const offshore = islands.filter(island => !continents.includes(island));
+  const offshore = newcomers.filter(island => !continents.includes(island));
   const maxRecords = Math.log1p(islands[0]?.records ?? 1);
   const positions = islandPositions(offshore, shoreLeft, openWidth, height, maxRecords);
 
-  return [...continents, ...offshore].map((island, index) => {
+  [...continents, ...offshore].forEach((island, index) => {
     const continent = index < continentCount;
     const hash = siteHash(island.site);
     const large = island.scale !== 'small';
     const sprite = continent ? index + 2 : hash % (large ? 2 : COASTS.length);
     const position = positions[index - continentCount];
-    const size = continent ? continentSize : islandSize(island, position.room, maxRecords);
-    const center = continent
+    let size = continent ? continentSize : islandSize(island, position.room, maxRecords);
+    let center = continent
       ? { x: index === 0 ? -size * .13 : width + size * .13, y: height * (index === 0 ? .46 : .56) }
       : position.center;
+    if (keepLand) ({ center, size } = fitNewIsland(island.site, center, size, placed, width, height));
     const obstacle = { center, size, radius: islandRadius(size), land: (large ? LARGE_LAND_TILES : LAND_TILES)[sprite] };
-    const shoreline = (large ? LARGE_COASTS : COASTS)[sprite];
-    const coast = continent ? shoreline.filter(({ angle, radius }) => {
-      const shore = polar(center, radius * size, angle);
-      const gate = polar(center, obstacle.radius + 12, angle);
-      const intoMap = Math.cos(angle) * (index === 0 ? 1 : -1);
-      return intoMap > .46 && shore.x > 12 && shore.x < width - 12 && gate.y > 18 && gate.y < height - 18;
-    }) : shoreline;
-    const berths = new Map(island.docks.map(dock => [dock, mooring(dock, obstacle, coast)]));
-    const facingDocks = continent ? island.docks.filter(dock => {
-      const x = berths.get(dock)!.shore.x;
-      const margin = Math.min(78, size * .16) * .83;
-      return x >= margin && x <= width - margin;
-    }) : island.docks;
-    const port = (facingDocks.length ? facingDocks : island.docks)
-      .reduce((best, dock) => dock.arrivals.length > best.arrivals.length ? dock : best);
-    const harbor = berths.get(port)!;
-    const town = townBehind(harbor, continent, sprite, width);
-    return { island, obstacle, sprite, berths, harbor, town, continent, large,
-      compact: position?.compact ?? false, labelWidth: position?.labelWidth ?? 135 };
+    placed.push(placeHarbor(island, { obstacle, sprite, continent, large,
+      compact: position?.compact ?? false, labelWidth: position?.labelWidth ?? 135 }, width, height));
   });
+  return placed;
 }
