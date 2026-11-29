@@ -47,7 +47,7 @@ export function siteHash(site: string): number {
   return hash >>> 0;
 }
 
-export function chartHistory(nodes: readonly OceanDayNode[], language: string, session?: string) {
+export function chartHistory(nodes: readonly OceanDayNode[], language: string) {
   const dockNames = [
     _('ocean_pier_lighthouse', '灯塔码头'),
     _('ocean_pier_crown', '王冠码头'),
@@ -73,11 +73,10 @@ export function chartHistory(nodes: readonly OceanDayNode[], language: string, s
   const sites = new Map<string, { stem: string; records: number; pages: Set<number> }>();
   const domains = new Map<string, { site: string; stem: string }>();
   const visitsByTab = new Map<number, number>();
-  const records = session ? nodes.filter(node => node.sessionId === session) : nodes;
-  for (const { tabId } of nodes) visitsByTab.set(tabId, (visitsByTab.get(tabId) ?? 0) + 1);
   // The indexed day query returns newest first, including when timestamps tie.
-  for (let index = records.length - 1; index >= 0; index--) {
-    const { site: host, page } = records[index];
+  for (let index = nodes.length - 1; index >= 0; index--) {
+    const { site: host, page, tabId } = nodes[index];
+    visitsByTab.set(tabId, (visitsByTab.get(tabId) ?? 0) + 1);
     let identity = domains.get(host);
     if (!identity) {
       const { domain, domainWithoutSuffix } = parse(host, { allowPrivateDomains: true, extractHostname: false });
@@ -126,8 +125,8 @@ export function chartHistory(nodes: readonly OceanDayNode[], language: string, s
   let voyages = 0;
   let coastalTrips = 0;
 
-  for (let index = records.length - 1; index >= 0; index--) {
-    const { id: nodeId, tabId, timestamp, page, sessionId, tabClosed } = records[index];
+  for (let index = nodes.length - 1; index >= 0; index--) {
+    const { id: nodeId, tabId, timestamp, page, sessionId, tabClosed } = nodes[index];
     let dock = pageDocks.get(page)!;
     const { island } = dock;
     let shared: Map<string, Ship> | undefined;

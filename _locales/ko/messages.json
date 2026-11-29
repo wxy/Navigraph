@@ -5406,10 +5406,6 @@
     "message": "탐색 기록 재생",
     "description": "Sea chart"
   },
-  "ocean_session_filter": {
-    "message": "세션 선택",
-    "description": "Sea Chart playback"
-  },
   "ocean_pier_lighthouse": {
     "message": "등대 부두"
   },
@@ -5481,10 +5477,6 @@
   },
   "ocean_vessel_name_repeat": {
     "message": "{0} {1}호"
-  },
-  "ocean_all_sessions": {
-    "message": "모든 세션",
-    "description": "Sea Chart playback"
   },
   "ocean_loop": {
     "message": "반복 재생"

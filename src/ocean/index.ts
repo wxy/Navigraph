@@ -1,7 +1,7 @@
 import { CalendarSessionSelector } from '../lib/graph/CalendarSessionSelector.js';
 import { graphViewUrl, readHistoryDay, replaceHistorySelection } from '../lib/graph/location.js';
 import { renderNodeDetails } from '../lib/graph/node-details.js';
-import { OCEAN_DAY_LIMIT } from '../lib/graph/ocean-day.js';
+import { OCEAN_DAY_LIMIT, type OceanDayNode } from '../lib/graph/ocean-day.js';
 import { isTrackingUrl } from '../lib/graph/query.js';
 import { formatGraphDuration, graphDateFormat, setupGraphCalendar, setupGraphOptions } from '../lib/graph/toolbar.js';
 import { localDayRange } from '../lib/graph/tree-day.js';
@@ -44,7 +44,7 @@ async function initialize(): Promise<void> {
   document.getElementById('view-switcher-container')?.setAttribute('aria-label', _('content_view', '视图'));
 
   const initialDay = readHistoryDay(params);
-  const initialSession = params.get('session') ?? undefined;
+  const initialWaterfallSession = params.get('session') ?? undefined;
   const treeView = document.querySelector<HTMLAnchorElement>('#ocean-tree-view')!;
   const waterfallView = document.querySelector<HTMLAnchorElement>('#ocean-waterfall-view')!;
   const dateLabel = document.getElementById('graph-date-value')!;
@@ -55,7 +55,6 @@ async function initialize(): Promise<void> {
   const play = document.querySelector<HTMLButtonElement>('#ocean-play')!;
   const playLabel = document.getElementById('ocean-play-label')!;
   const position = document.querySelector<HTMLInputElement>('#ocean-position')!;
-  const sessionPicker = document.querySelector<HTMLSelectElement>('#ocean-session')!;
   const musicOption = document.querySelector<HTMLInputElement>('#ocean-music')!;
   const loopOption = document.querySelector<HTMLInputElement>('#ocean-loop')!;
   const music = document.querySelector<HTMLAudioElement>('#ocean-music-track')!;
@@ -367,18 +366,15 @@ async function initialize(): Promise<void> {
     }
   }
 
-  function applySession(preserve = false): void {
-    if (!dayData) return;
-    const session = sessionPicker.value;
+  function applyHistory(nodes: readonly OceanDayNode[], preserve: boolean): void {
     const keepPlaying = preserve && frame !== undefined;
     const savedPosition = preserve && (keepPlaying || elapsed < replay.duration) ? elapsed : undefined;
     const openSite = preserve ? portIsland?.site : undefined;
-    history = chartHistory(dayData.nodes, language, session);
+    history = chartHistory(nodes, language);
     chart.setHistory(history.islands);
     counts.textContent = _('ocean_counts', '{0} 座岛 · {1} 艘船 · 跨岛 {2} 段 · 沿岸 {3} 段',
       history.islands.length.toLocaleString(), history.ships.length.toLocaleString(),
       history.voyages.toLocaleString(), history.coastalTrips.toLocaleString());
-    updateViewLinks(dayData.start, session);
     showTimeline(history.arrivals, savedPosition, keepPlaying);
     const stillOpen = openSite && history.islands.find(island => island.site === openSite);
     if (stillOpen) {
@@ -396,14 +392,14 @@ async function initialize(): Promise<void> {
     else if (portIsland) closePort();
   }
 
-  function updateViewLinks(day?: number, session?: string): void {
+  function updateViewLinks(day?: number): void {
     treeView.href = graphViewUrl('tree', day).href;
-    waterfallView.href = graphViewUrl('waterfall', day, session || (day === initialDay ? initialSession : undefined)).href;
+    waterfallView.href = graphViewUrl('waterfall', day, day === initialDay ? initialWaterfallSession : undefined).href;
   }
 
   function selectDay(timestamp: number): void {
     const [day] = localDayRange(timestamp);
-    replaceHistorySelection(day, day === initialDay ? initialSession : undefined);
+    replaceHistorySelection(day, day === initialDay ? initialWaterfallSession : undefined);
     void load(day);
   }
 
@@ -428,8 +424,6 @@ async function initialize(): Promise<void> {
     history = chartHistory([], language);
     chart.setHistory([]);
     showTimeline([]);
-    sessionPicker.replaceChildren(new Option(_('ocean_all_sessions', '全部会话'), ''));
-    sessionPicker.disabled = true;
     counts.textContent = '';
     status.hidden = false;
     status.classList.remove('limit');
@@ -451,10 +445,10 @@ async function initialize(): Promise<void> {
   function showDay(response: BackgroundResponses.GetOceanDayResponse): void {
     const previous = dayData;
     const sameDay = previous?.start === response.start;
-    const selectedSession = sameDay ? sessionPicker.value : '';
     dayData = response;
     if (!sameDay) {
       dateLabel.textContent = graphDateFormat.format(response.start);
+      updateViewLinks(response.start);
       renderNameplate();
       calendar.update(calendarSessions, undefined, calendarSessions[0]?.id);
     }
@@ -462,27 +456,12 @@ async function initialize(): Promise<void> {
     duration.textContent = response.nodes.length
       ? _('content_session_duration_label', '时长: {0}', formatGraphDuration(response.nodes[0].timestamp - response.nodes.at(-1)!.timestamp))
       : '';
-    response.sessions.sort((a, b) => a.firstVisit - b.firstVisit);
-    const sameSessions = sameDay && response.sessions.length === previous.sessions.length && response.sessions.every((session, index) => {
-      const old = previous.sessions[index];
-      return session.id === old.id && session.title === old.title && session.firstVisit === old.firstVisit;
-    });
-    if (!sameSessions) {
-      const options = response.sessions.map(session => {
-        const firstVisit = timeFormat.format(session.firstVisit);
-        return new Option(session.title ? `${firstVisit} · ${session.title}` : firstVisit, session.id);
-      });
-      sessionPicker.replaceChildren(new Option(_('ocean_all_sessions', '全部会话'), ''), ...options);
-      if (options.some(option => option.value === selectedSession)) sessionPicker.value = selectedSession;
-      sessionPicker.disabled = !response.sessions.length;
-    }
-    const sameSelection = sameDay && selectedSession === sessionPicker.value;
     const sameNodes = sameDay && response.nodes.length === previous.nodes.length && response.nodes.every((node, index) => {
       const old = previous.nodes[index];
       return node.id === old.id && node.timestamp === old.timestamp && node.tabId === old.tabId && node.sessionId === old.sessionId
         && node.site === old.site && node.page === old.page && node.tabClosed === old.tabClosed;
     });
-    if (!sameSelection || !sameNodes) applySession(sameSelection);
+    if (!sameNodes) applyHistory(response.nodes, sameDay);
     status.hidden = Boolean(history.arrivals.length) && !response.truncated;
     status.classList.toggle('limit', response.truncated);
     status.textContent = response.truncated
@@ -553,9 +532,6 @@ async function initialize(): Promise<void> {
   position.addEventListener('input', () => seek(position.valueAsNumber));
   musicOption.addEventListener('change', () => syncMusic(frame !== undefined));
   music.addEventListener('loadedmetadata', positionMusic);
-  sessionPicker.addEventListener('change', () => {
-    applySession();
-  });
   closePortButton.addEventListener('click', () => closePort(true));
   backButton.addEventListener('click', () => {
     if (portIsland) showPort(portIsland, selectedVisit?.nodeId);

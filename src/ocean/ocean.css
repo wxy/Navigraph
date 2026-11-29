@@ -23,8 +23,8 @@ body {
   grid-template-rows: auto 1fr;
 }
 
-button, input, select { font: inherit; }
-button:not(:disabled), select:not(:disabled) { cursor: pointer; }
+button, input { font: inherit; }
+button:not(:disabled) { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 [hidden] { display: none !important; }
 
@@ -43,15 +43,6 @@ main {
   display: grid;
   min-width: 0;
   padding: 14px clamp(12px, 2vw, 32px) 18px;
-}
-
-#ocean-session {
-  border: 1px solid #a8c5ce35;
-  border-radius: 8px;
-  padding: 8px 10px;
-  color: inherit;
-  background: #142832;
-  min-height: 36px;
 }
 
 .chart {
@@ -376,8 +367,9 @@ main {
 .timeline-endpoints { display: flex; justify-content: space-between; color: var(--quiet); font-size: 11px; }
 .playback-options {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 4px 12px;
 }
 .playback-toggle {
   display: flex;
@@ -389,8 +381,6 @@ main {
   cursor: pointer;
 }
 .playback-toggle input { accent-color: var(--accent); }
-.session-field { min-width: 0; }
-.session-field select { max-width: 230px; width: 100%; text-overflow: ellipsis; }
 
 #ocean-port {
   position: absolute;
@@ -436,5 +426,5 @@ main {
 
 @media (max-width: 740px) {
   .playback { grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 10px; }
-  .playback-options { grid-column: 1 / -1; justify-content: space-between; }
+  .playback-options { grid-column: 1 / -1; }
 }

@@ -5406,10 +5406,6 @@
     "message": "閲覧の軌跡を再生",
     "description": "Sea chart"
   },
-  "ocean_session_filter": {
-    "message": "セッションを選択",
-    "description": "Sea Chart playback"
-  },
   "ocean_pier_lighthouse": {
     "message": "灯台埠頭"
   },
@@ -5481,10 +5477,6 @@
   },
   "ocean_vessel_name_repeat": {
     "message": "{0}{1}号"
-  },
-  "ocean_all_sessions": {
-    "message": "すべてのセッション",
-    "description": "Sea Chart playback"
   },
   "ocean_loop": {
     "message": "ループ再生"

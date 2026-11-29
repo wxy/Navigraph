@@ -18,7 +18,7 @@ async function loadSheet(file: string, columns: number, rows: number): Promise<S
 }
 
 export async function loadOceanArt() {
-  const [boats, marine, birds, celestial, islands, largeIslands, surface, towns, piers] = await Promise.all([
+  const [boats, marine, birds, celestial, islands, largeIslands, surface, towns, piers, coastal] = await Promise.all([
     loadSheet('ocean-boats.webp', 3, 3),
     loadSheet('ocean-marine.webp', 2, 2),
     loadSheet('ocean-birds.webp', 2, 2),
@@ -28,8 +28,9 @@ export async function loadOceanArt() {
     loadImage('ocean-water-tile.webp'),
     loadSheet('ocean-towns.webp', 2, 2),
     loadSheet('ocean-piers.webp', 2, 2),
+    loadSheet('ocean-coastal-details.webp', 5, 1),
   ]);
-  return { boats, marine, birds, celestial, islands, largeIslands, surface, towns, piers };
+  return { boats, marine, birds, celestial, islands, largeIslands, surface, towns, piers, coastal };
 }
 
 export type OceanArt = Awaited<ReturnType<typeof loadOceanArt>>;

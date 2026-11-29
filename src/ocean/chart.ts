@@ -60,7 +60,7 @@ export class OceanChart {
   private berths = new Map<Dock, Berth>();
   private courses = new Map<string, Course | null>();
   private waterways?: Waterways;
-  private seaLife: ReturnType<typeof placeSeaLife> = [];
+  private seaLife: ReturnType<typeof placeSeaLife>['details'] = [];
   private seaSeed = Math.floor(Math.random() * 2 ** 32);
   private wakeBrushes?: HTMLCanvasElement[];
   private shallows: ShallowWater;
@@ -240,8 +240,10 @@ export class OceanChart {
       docks.append(makePier(harbor, true));
       piers.replaceChildren(docks);
     }
-    this.waterways = new Waterways(this.land.map(({ obstacle }) => obstacle), width, height);
-    this.seaLife = placeSeaLife(this.waterways, width, height, this.seaSeed);
+    const islands = this.land.map(({ obstacle }) => obstacle);
+    const { details, reefs } = placeSeaLife(new Waterways(islands, width, height), width, height, this.seaSeed);
+    this.waterways = new Waterways([...islands, ...reefs], width, height);
+    this.seaLife = details;
     this.applyIslandVisibility();
     this.drawWater();
     this.drawShips();

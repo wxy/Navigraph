@@ -2,9 +2,12 @@ import { LAND_GRID } from './land-data.js';
 
 export interface Point { x: number; y: number }
 
-export interface WaterObstacle {
+export interface WaterCircle {
   center: Point;
   radius: number;
+}
+
+export interface WaterObstacle extends WaterCircle {
   size: number;
   land: readonly number[];
 }
@@ -42,7 +45,7 @@ function distance(a: Point, b: Point): number {
   return Math.hypot(b.x - a.x, b.y - a.y);
 }
 
-function touchesIsland(a: Point, b: Point, { center, radius }: WaterObstacle, clearance = 0): boolean {
+function touchesObstacle(a: Point, b: Point, { center, radius }: WaterCircle, clearance = 0): boolean {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
   const lengthSquared = dx * dx + dy * dy;
@@ -55,9 +58,9 @@ function cross(a: Point, b: Point, c: Point): number {
   return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
 }
 
-function touchesTurn(a: Point, corner: Point, b: Point, island: WaterObstacle): boolean {
-  const { center } = island;
-  if (touchesIsland(a, corner, island) || touchesIsland(corner, b, island) || touchesIsland(b, a, island)) {
+function touchesTurn(a: Point, corner: Point, b: Point, obstacle: WaterCircle): boolean {
+  const { center } = obstacle;
+  if (touchesObstacle(a, corner, obstacle) || touchesObstacle(corner, b, obstacle) || touchesObstacle(b, a, obstacle)) {
     return true;
   }
   if (Math.abs(cross(a, corner, b)) < .001) return false;
@@ -203,18 +206,19 @@ export function coursePosition(course: Course, fraction: number): Point & { angl
 export class Waterways {
   private detours?: Point[];
 
-  constructor(private islands: readonly WaterObstacle[], private width: number, private height: number) {}
+  constructor(private obstacles: readonly WaterCircle[], private width: number, private height: number) {}
 
   openWater(point: Point, radius: number): boolean {
     return point.x >= radius && point.y >= radius && point.x <= this.width - radius && point.y <= this.height - radius
-      && this.islands.every(island => !touchesIsland(point, point, island, radius));
+      && this.obstacles.every(obstacle => !touchesObstacle(point, point, obstacle, radius));
   }
 
   course(from: Landing, to: Landing, seed: number): Course | undefined {
-    const crossesLand = ({ start, control, end }: Bend) => this.islands.some(island => {
-      if (!touchesTurn(start, control, end, island)) return false;
-      if (island !== from.island && island !== to.island) return true;
-      return touchesShore(start, control, end, island);
+    const crossesLand = ({ start, control, end }: Bend) => this.obstacles.some(obstacle => {
+      if (!touchesTurn(start, control, end, obstacle)) return false;
+      if (obstacle === from.island) return touchesShore(start, control, end, from.island);
+      if (obstacle === to.island) return touchesShore(start, control, end, to.island);
+      return true;
     });
     const coastal = from.island === to.island;
     const turn = this.coastalTurn(from, to);
@@ -324,7 +328,8 @@ export class Waterways {
   }
 
   private clear(a: Point, b: Point, coast?: WaterObstacle): boolean {
-    return this.islands.every(island => island === coast || !touchesIsland(a, b, island, Math.min(2, island.radius * .08)));
+    return this.obstacles.every(obstacle => obstacle === coast
+      || !touchesObstacle(a, b, obstacle, Math.min(2, obstacle.radius * .08)));
   }
 
   private alongCoast(from: Landing, turn: number, seed: number): Point[] {
@@ -351,11 +356,11 @@ export class Waterways {
 
   private connect(from: Point, to: Point): Point[] | undefined {
     if (this.clear(from, to)) return [to];
-    this.detours ??= this.islands.flatMap(island => {
-      // A circumscribed polygon lets straight links between turns clear the island.
-      const radius = (island.radius + 4) / Math.cos(Math.PI / DETOUR_STEPS);
+    this.detours ??= this.obstacles.flatMap(obstacle => {
+      // A circumscribed polygon lets straight links between turns clear the obstacle.
+      const radius = (obstacle.radius + 4) / Math.cos(Math.PI / DETOUR_STEPS);
       return Array.from({ length: DETOUR_STEPS }, (_, index) =>
-        polar(island.center, radius, index * FULL_TURN / DETOUR_STEPS),
+        polar(obstacle.center, radius, index * FULL_TURN / DETOUR_STEPS),
       ).filter(point => this.inside(point) && this.clear(point, point));
     });
     const vertices = [from, to, ...this.detours];

@@ -10,15 +10,8 @@ export interface OceanDayNode {
   tabClosed?: true;
 }
 
-export interface OceanDaySession {
-  id: string;
-  firstVisit: number;
-  title?: string;
-}
-
 export interface OceanDay {
   start: number;
   nodes: OceanDayNode[];
-  sessions: OceanDaySession[];
   truncated: boolean;
 }

@@ -5406,10 +5406,6 @@
     "message": "Navigation wiedergeben",
     "description": "Sea chart"
   },
-  "ocean_session_filter": {
-    "message": "Sitzung auswählen",
-    "description": "Sea Chart playback"
-  },
   "ocean_pier_lighthouse": {
     "message": "Leuchtturmkai"
   },
@@ -5481,10 +5477,6 @@
   },
   "ocean_vessel_name_repeat": {
     "message": "{0} {1}"
-  },
-  "ocean_all_sessions": {
-    "message": "Alle Sitzungen",
-    "description": "Sea Chart playback"
   },
   "ocean_loop": {
     "message": "Wiederholen"

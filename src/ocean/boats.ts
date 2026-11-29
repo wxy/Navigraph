@@ -1,7 +1,6 @@
 import { drawSprite, type OceanArt } from './art.js';
 
 const SHIP_DESIGNS = 8;
-export const OFFSHORE_TRAWLER = 8;
 
 interface SailShape {
   hinge: number;

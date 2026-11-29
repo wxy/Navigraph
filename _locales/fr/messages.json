@@ -5406,10 +5406,6 @@
     "message": "Rejouer la navigation",
     "description": "Sea chart"
   },
-  "ocean_session_filter": {
-    "message": "Choisir une session",
-    "description": "Sea Chart playback"
-  },
   "ocean_pier_lighthouse": {
     "message": "Quai du Phare"
   },
@@ -5481,10 +5477,6 @@
   },
   "ocean_vessel_name_repeat": {
     "message": "{0} {1}"
-  },
-  "ocean_all_sessions": {
-    "message": "Toutes les sessions",
-    "description": "Sea Chart playback"
   },
   "ocean_loop": {
     "message": "Lecture en boucle"
