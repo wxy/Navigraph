@@ -5489,6 +5489,9 @@
     "message": "All sessions",
     "description": "Sea Chart playback"
   },
+  "ocean_loop": {
+    "message": "Loop playback"
+  },
   "ocean_music": {
     "message": "Background music",
     "description": "Sea Chart playback"

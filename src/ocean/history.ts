@@ -3,9 +3,6 @@ import type { OceanDayNode } from '../lib/graph/ocean-day.js';
 import { _ } from '../lib/utils/i18n.js';
 import { islandName } from './island-name.js';
 
-export const SHIP_IDLE_MS = 15 * 60 * 1000;
-const COASTAL_LEGS_PER_SHIP = 6;
-
 export interface Island {
   site: string;
   name: string;
@@ -50,7 +47,7 @@ export function siteHash(site: string): number {
   return hash >>> 0;
 }
 
-export function chartHistory(nodes: readonly OceanDayNode[], language: string) {
+export function chartHistory(nodes: readonly OceanDayNode[], language: string, session?: string) {
   const dockNames = [
     _('ocean_pier_lighthouse', '灯塔码头'),
     _('ocean_pier_crown', '王冠码头'),
@@ -75,9 +72,12 @@ export function chartHistory(nodes: readonly OceanDayNode[], language: string) {
   ];
   const sites = new Map<string, { stem: string; records: number; pages: Set<number> }>();
   const domains = new Map<string, { site: string; stem: string }>();
+  const visitsByTab = new Map<number, number>();
+  const records = session ? nodes.filter(node => node.sessionId === session) : nodes;
+  for (const { tabId } of nodes) visitsByTab.set(tabId, (visitsByTab.get(tabId) ?? 0) + 1);
   // The indexed day query returns newest first, including when timestamps tie.
-  for (let index = nodes.length - 1; index >= 0; index--) {
-    const { site: host, page } = nodes[index];
+  for (let index = records.length - 1; index >= 0; index--) {
+    const { site: host, page } = records[index];
     let identity = domains.get(host);
     if (!identity) {
       const { domain, domainWithoutSuffix } = parse(host, { allowPrivateDomains: true, extractHostname: false });
@@ -120,38 +120,38 @@ export function chartHistory(nodes: readonly OceanDayNode[], language: string) {
   }
 
   const ships: Ship[] = [];
-  const tabs = new Map<number, { ship: Ship; coastalLegs: number }>();
+  const tabs = new Map<number, Ship>();
+  const sharedShips = new Map<Island, Map<string, Ship>>();
   const arrivals: Arrival[] = [];
   let voyages = 0;
   let coastalTrips = 0;
 
-  for (let index = nodes.length - 1; index >= 0; index--) {
-    const { id: nodeId, tabId, timestamp, page, sessionId } = nodes[index];
-    const dock = pageDocks.get(page)!;
+  for (let index = records.length - 1; index >= 0; index--) {
+    const { id: nodeId, tabId, timestamp, page, sessionId, tabClosed } = records[index];
+    let dock = pageDocks.get(page)!;
     const { island } = dock;
-    let tab = tabs.get(tabId);
-    const last = tab?.ship.arrivals.at(-1);
+    let shared: Map<string, Ship> | undefined;
+    if (tabClosed && visitsByTab.get(tabId) === 1) {
+      shared = sharedShips.get(island);
+      if (!shared) sharedShips.set(island, shared = new Map());
+    }
+    let ship = shared ? shared.get(sessionId) : tabs.get(tabId);
+    const last = ship?.arrivals.at(-1);
+    // A shared ship has one berth. Its individual visits keep their own record IDs and timestamps.
+    if (shared && ship) dock = ship.arrivals[0].dock;
     const previous = last?.sessionId === sessionId && last.dock !== dock ? last : undefined;
-    const coastal = previous?.island === island;
-    if (!tab || last!.sessionId !== sessionId || timestamp - last!.timestamp >= SHIP_IDLE_MS
-      || (coastal && tab.coastalLegs >= COASTAL_LEGS_PER_SHIP)) {
+    if (!ship || last?.sessionId !== sessionId) {
       const stem = shipNames[ships.length % shipNames.length];
       const series = Math.floor(ships.length / shipNames.length) + 1;
       const name = series === 1 ? _('ocean_vessel_name', '{0}号', stem) : _('ocean_vessel_name_repeat', '{0}{1}号', stem, series);
-      const ship: Ship = { tabId, number: ships.length + 1, name, generation: (tab?.ship.generation ?? -1) + 1, arrivals: [] };
+      ship = { tabId, number: ships.length + 1, name, generation: (ship?.generation ?? -1) + 1, arrivals: [] };
       ships.push(ship);
-      tab = { ship, coastalLegs: 0 };
-      tabs.set(tabId, tab);
+      if (shared) shared.set(sessionId, ship);
+      else tabs.set(tabId, ship);
     }
-    const { ship } = tab;
     if (previous) {
-      if (coastal) {
-        coastalTrips++;
-        tab.coastalLegs++;
-      } else {
-        voyages++;
-        tab.coastalLegs = 0;
-      }
+      if (previous.island === island) coastalTrips++;
+      else voyages++;
     }
     // A visit at the same dock preserves the pose at the end of the last voyage.
     const mooredVia = last?.ship === ship && last.dock === dock ? (last.previous ? last : last.mooredVia) : undefined;
@@ -161,8 +161,6 @@ export function chartHistory(nodes: readonly OceanDayNode[], language: string) {
     island.arrivals.push(arrival);
     dock.arrivals.push(arrival);
     dock.ships.add(ship);
-    // A replacement can launch here before it has made its first arrival here.
-    previous?.dock.ships.add(ship);
   }
 
   return {

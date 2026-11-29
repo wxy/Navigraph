@@ -307,23 +307,16 @@ export class OceanChart {
     return { ...berth.slips.get(arrival.ship)!, angle };
   }
 
-  private launchPose({ ship, previous }: Arrival): Pose {
-    const departure = previous!;
-    if (departure.ship === ship) return this.mooredPose(departure);
-    const berth = this.berths.get(departure.dock)!;
-    return { ...berth.slips.get(ship)!, angle: berth.angle };
-  }
-
   private shipPose({ arrival, fraction }: ShipPosition): Pose {
     if (fraction === undefined) return this.mooredPose(arrival);
     const course = this.courseFor(arrival);
-    if (!course) return this.launchPose(arrival);
+    if (!course) return this.mooredPose(arrival.previous!);
     const progress = easeTravel(fraction);
     const position = coursePosition(course, progress);
     const traveled = progress * course.length;
     const turnDistance = Math.min(CAST_OFF_DISTANCE, course.length * .4);
     if (traveled < turnDistance) {
-      const { angle } = this.launchPose(arrival);
+      const { angle } = this.mooredPose(arrival.previous!);
       // Keep the turn direction consistent when departing opposite the moored heading.
       const forward = coursePosition(course, 0).angle;
       const turn = shortestTurn(forward - angle) + shortestTurn(position.angle - forward);
@@ -339,7 +332,7 @@ export class OceanChart {
     const ships = this.fleet.flatMap(position => {
       const { arrival, timestamp, parked, fraction } = position;
       const underway = fraction !== undefined;
-      const opacity = underway ? 1 : this.islandOpacity(arrival.island);
+      const opacity = underway ? 1 : position.opacity * this.islandOpacity(arrival.island);
       return opacity ? [{ position: this.shipPose(position), arrival, timestamp, underway, parked, opacity }] : [];
     });
     const priority = ({ underway, parked }: typeof ships[number]) => underway ? 2 : parked ? 0 : 1;

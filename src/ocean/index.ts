@@ -57,6 +57,7 @@ async function initialize(): Promise<void> {
   const position = document.querySelector<HTMLInputElement>('#ocean-position')!;
   const sessionPicker = document.querySelector<HTMLSelectElement>('#ocean-session')!;
   const musicOption = document.querySelector<HTMLInputElement>('#ocean-music')!;
+  const loopOption = document.querySelector<HTMLInputElement>('#ocean-loop')!;
   const music = document.querySelector<HTMLAudioElement>('#ocean-music-track')!;
   const time = document.querySelector<HTMLTimeElement>('#ocean-time')!;
   const current = document.getElementById('ocean-current')!;
@@ -136,6 +137,7 @@ async function initialize(): Promise<void> {
   });
   setupGraphCalendar(calendar, () => selectDay(Date.now()), () => { void loadCalendarSessions(); });
   musicOption.checked = false;
+  loopOption.checked = false;
   music.volume = .32;
 
   function renderNameplate(): void {
@@ -233,6 +235,7 @@ async function initialize(): Promise<void> {
   }
 
   function tick(now: number): void {
+    if (elapsed === replay.duration && loopOption.checked) elapsed = 0;
     if (previousFrame) {
       const step = Math.min(now - previousFrame, replay.duration - elapsed);
       elapsed += step;
@@ -244,20 +247,25 @@ async function initialize(): Promise<void> {
     }
     previousFrame = now;
     draw();
-    if (elapsed === replay.duration) pause();
+    if (elapsed === replay.duration && !loopOption.checked) pause();
     else frame = requestAnimationFrame(tick);
   }
 
-  function showTimeline(arrivals: Arrival[], startAt?: number): void {
+  function showTimeline(arrivals: Arrival[], startAt?: number, keepPlaying = false): void {
     replay = prepareReplay(arrivals);
     describedIndex = -2;
     position.max = String(replay.duration);
-    position.disabled = play.disabled = arrivals.length < 2;
+    position.disabled = play.disabled = loopOption.disabled = arrivals.length < 2;
     map.classList.toggle('can-play', !play.disabled);
     const { timeRange } = replay;
     firstTime.textContent = timeRange ? timeFormat.format(timeRange.start) : '';
     lastTime.textContent = timeRange ? timeFormat.format(timeRange.end) : '';
-    seek(startAt === undefined ? replay.duration : Math.min(startAt, replay.duration));
+    const nextPosition = startAt === undefined ? replay.duration : Math.min(startAt, replay.duration);
+    if (keepPlaying && !play.disabled) {
+      elapsed = nextPosition;
+      previousFrame = 0;
+      draw();
+    } else seek(nextPosition);
   }
 
   function closePort(restoreFocus = false): void {
@@ -362,15 +370,16 @@ async function initialize(): Promise<void> {
   function applySession(preserve = false): void {
     if (!dayData) return;
     const session = sessionPicker.value;
-    const savedPosition = preserve && elapsed < replay.duration ? elapsed : undefined;
+    const keepPlaying = preserve && frame !== undefined;
+    const savedPosition = preserve && (keepPlaying || elapsed < replay.duration) ? elapsed : undefined;
     const openSite = preserve ? portIsland?.site : undefined;
-    history = chartHistory(session ? dayData.nodes.filter(node => node.sessionId === session) : dayData.nodes, language);
+    history = chartHistory(dayData.nodes, language, session);
     chart.setHistory(history.islands);
     counts.textContent = _('ocean_counts', '{0} 座岛 · {1} 艘船 · 跨岛 {2} 段 · 沿岸 {3} 段',
       history.islands.length.toLocaleString(), history.ships.length.toLocaleString(),
       history.voyages.toLocaleString(), history.coastalTrips.toLocaleString());
     updateViewLinks(dayData.start, session);
-    showTimeline(history.arrivals, savedPosition);
+    showTimeline(history.arrivals, savedPosition, keepPlaying);
     const stillOpen = openSite && history.islands.find(island => island.site === openSite);
     if (stillOpen) {
       const selection = selectedVisit;
@@ -471,7 +480,7 @@ async function initialize(): Promise<void> {
     const sameNodes = sameDay && response.nodes.length === previous.nodes.length && response.nodes.every((node, index) => {
       const old = previous.nodes[index];
       return node.id === old.id && node.timestamp === old.timestamp && node.tabId === old.tabId && node.sessionId === old.sessionId
-        && node.site === old.site && node.page === old.page;
+        && node.site === old.site && node.page === old.page && node.tabClosed === old.tabClosed;
     });
     if (!sameSelection || !sameNodes) applySession(sameSelection);
     status.hidden = Boolean(history.arrivals.length) && !response.truncated;
@@ -483,7 +492,7 @@ async function initialize(): Promise<void> {
 
   function scheduleRefresh(): void {
     refreshPending = true;
-    if (refreshTimer !== undefined || refreshing || !dayData || document.hidden || frame !== undefined) return;
+    if (refreshTimer !== undefined || refreshing || !dayData || document.hidden) return;
     refreshTimer = window.setTimeout(() => {
       refreshTimer = undefined;
       void refresh();
@@ -491,14 +500,14 @@ async function initialize(): Promise<void> {
   }
 
   async function refresh(): Promise<void> {
-    if (!dayData || document.hidden || frame !== undefined) return;
+    if (!dayData || document.hidden) return;
     const token = request;
     refreshPending = false;
     refreshing = true;
     try {
       const response = await sendToBackground('getOceanDay', { date: requestedDay });
       if (token !== request) return;
-      if (document.hidden || frame !== undefined) refreshPending = true;
+      if (document.hidden) refreshPending = true;
       else showDay(response);
     } catch (error) {
       if (token === request) console.error('Unable to refresh sea chart history', error);
@@ -562,11 +571,14 @@ async function initialize(): Promise<void> {
     void openVisit(arrival);
   });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) pause();
-    else if (dayData) scheduleRefresh();
+    if (document.hidden) {
+      if (loopOption.checked) previousFrame = 0;
+      else pause();
+    } else if (dayData) scheduleRefresh();
     else void load(requestedDay);
   });
   window.addEventListener('focus', scheduleRefresh);
+  chrome.tabs.onRemoved.addListener(scheduleRefresh);
   chrome.runtime.onMessage.addListener(message => {
     if (message?.target === 'content' && message.action === 'refreshVisualization') scheduleRefresh();
   });

@@ -379,7 +379,7 @@ main {
   align-items: center;
   gap: 12px;
 }
-.music-option {
+.playback-toggle {
   display: flex;
   align-items: center;
   gap: 5px;
@@ -388,7 +388,7 @@ main {
   color: #c2d1d3;
   cursor: pointer;
 }
-.music-option input { accent-color: var(--accent); }
+.playback-toggle input { accent-color: var(--accent); }
 .session-field { min-width: 0; }
 .session-field select { max-width: 230px; width: 100%; text-overflow: ellipsis; }
 

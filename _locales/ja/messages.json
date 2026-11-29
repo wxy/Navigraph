@@ -5486,6 +5486,9 @@
     "message": "すべてのセッション",
     "description": "Sea Chart playback"
   },
+  "ocean_loop": {
+    "message": "ループ再生"
+  },
   "ocean_music": {
     "message": "BGM",
     "description": "Sea Chart playback"

@@ -7,6 +7,7 @@ export interface OceanDayNode {
   sessionId: string;
   site: string;
   page: number;
+  tabClosed?: true;
 }
 
 export interface OceanDaySession {
