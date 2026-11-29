@@ -5520,5 +5520,29 @@
   "ocean_underway": {
     "message": "{0} Schiffe gleichzeitig unterwegs",
     "description": "Ships moving at the same replay time"
+  },
+  "whats_new_title": {
+    "message": "Neuigkeiten"
+  },
+  "whats_new_history": {
+    "message": "Versionshinweise"
+  },
+  "whats_new_action_title": {
+    "message": "Navigraph · Wichtiges Update verfügbar"
+  },
+  "whats_new_ocean_intro": {
+    "message": "Der Browserverlauf wird zur Seekarte. Jede Website ist eine Insel, jeder Tab ein Schiff."
+  },
+  "whats_new_ocean_replay": {
+    "message": "Spiele einen Tag ab und klicke auf eine Insel oder ein Schiff, um die Besuchsdetails zu sehen."
+  },
+  "whats_new_ocean_save": {
+    "message": "Klicke mit der rechten Maustaste auf das Meer, um die aktuelle Seekarte zu kopieren oder zu speichern."
+  },
+  "whats_new_continue": {
+    "message": "Navigraph öffnen"
+  },
+  "whats_new_continue_failed": {
+    "message": "Navigraph konnte nicht geöffnet werden. Bitte versuche es erneut."
   }
 }

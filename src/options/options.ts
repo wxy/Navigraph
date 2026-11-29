@@ -5,6 +5,7 @@ import type { ViewType } from '../lib/settings/types.js';
 import { DEFAULT_SETTINGS, OCEAN_AUTHOR_STORAGE_KEY } from '../lib/settings/constants.js';
 import { getSettingsService } from '../lib/settings/service.js';
 import { sendMessage, sendToBackground } from '../lib/messaging/index.js';
+import { includesWhatsNew } from '../lib/whats-new.js';
 
 const logger = new Logger('OptionsPage');
 // 获取设置服务
@@ -19,6 +20,7 @@ function effectiveMaxNodes(value: number): number {
 }
 
 document.addEventListener('DOMContentLoaded', async function(): Promise<void> {
+  document.getElementById('whats-new-link')!.hidden = !includesWhatsNew(chrome.runtime.getManifest().version);
   logger.log(_('options_dom_loaded_init_start', 'DOM已加载，开始初始化选项页...'));
 
   // 初始化通知元素

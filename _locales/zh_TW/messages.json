@@ -5520,5 +5520,29 @@
   "ocean_underway": {
     "message": "{0} 艘船同時航行",
     "description": "Ships moving at the same replay time"
+  },
+  "whats_new_title": {
+    "message": "本次更新"
+  },
+  "whats_new_history": {
+    "message": "更新記錄"
+  },
+  "whats_new_action_title": {
+    "message": "Navigraph · 有重要更新"
+  },
+  "whats_new_ocean_intro": {
+    "message": "把瀏覽記錄變成航海圖。每個網站是一座島，每個分頁是一艘船。"
+  },
+  "whats_new_ocean_replay": {
+    "message": "按天回放，點選島嶼或船隻查看瀏覽詳情。"
+  },
+  "whats_new_ocean_save": {
+    "message": "在海面按右鍵，複製或儲存目前的航海圖。"
+  },
+  "whats_new_continue": {
+    "message": "開啟 Navigraph"
+  },
+  "whats_new_continue_failed": {
+    "message": "無法開啟 Navigraph，請重試。"
   }
 }

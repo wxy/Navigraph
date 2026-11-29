@@ -5520,5 +5520,29 @@
   "ocean_underway": {
     "message": "{0} 隻が同時に航行中",
     "description": "Ships moving at the same replay time"
+  },
+  "whats_new_title": {
+    "message": "新機能"
+  },
+  "whats_new_history": {
+    "message": "更新履歴"
+  },
+  "whats_new_action_title": {
+    "message": "Navigraph · 重要なアップデート"
+  },
+  "whats_new_ocean_intro": {
+    "message": "閲覧履歴が航海図になります。ウェブサイトは島に、タブは船になります。"
+  },
+  "whats_new_ocean_replay": {
+    "message": "1 日分の閲覧を再生し、島や船をクリックして訪問の詳細を確認できます。"
+  },
+  "whats_new_ocean_save": {
+    "message": "海を右クリックすると、表示中の航海図をコピーまたは保存できます。"
+  },
+  "whats_new_continue": {
+    "message": "Navigraph を開く"
+  },
+  "whats_new_continue_failed": {
+    "message": "Navigraph を開けませんでした。もう一度お試しください。"
   }
 }

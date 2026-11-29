@@ -5523,5 +5523,29 @@
   "ocean_underway": {
     "message": "{0} ships underway",
     "description": "Ships moving at the same replay time"
+  },
+  "whats_new_title": {
+    "message": "What's New"
+  },
+  "whats_new_history": {
+    "message": "Update history"
+  },
+  "whats_new_action_title": {
+    "message": "Navigraph · Important update available"
+  },
+  "whats_new_ocean_intro": {
+    "message": "Turn your browsing history into a sea chart. Each website is an island, each tab a ship."
+  },
+  "whats_new_ocean_replay": {
+    "message": "Replay a day and click an island or ship to see the visits."
+  },
+  "whats_new_ocean_save": {
+    "message": "Right-click the sea to copy or save the current chart."
+  },
+  "whats_new_continue": {
+    "message": "Open Navigraph"
+  },
+  "whats_new_continue_failed": {
+    "message": "Couldn't open Navigraph. Please try again."
   }
 }

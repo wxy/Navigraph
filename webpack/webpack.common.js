@@ -13,6 +13,7 @@ module.exports = {
     // 扩展页面入口
     content: path.resolve(__dirname, '..', 'src', 'content', 'index.ts'),
     ocean: path.resolve(__dirname, '..', 'src', 'ocean', 'index.ts'),
+    'whats-new': path.resolve(__dirname, '..', 'src', 'whats-new', 'index.ts'),
     // 选项页面入口
     options: path.resolve(__dirname, '..', 'src', 'options', 'options.ts')
   },
@@ -79,6 +80,7 @@ module.exports = {
         { from: 'src/content/*.js',       to: 'content/[name][ext]',  noErrorOnMissing: true },
         { from: 'src/content/styles',     to: 'content/styles',       noErrorOnMissing: true },
         { from: 'src/ocean/ocean.css',    to: 'ocean/ocean.css' },
+        { from: 'src/whats-new/whats-new.css', to: 'whats-new/whats-new.css' },
         { from: 'src/ocean/fonts',        to: 'ocean/fonts' },
         { from: 'src/ocean/ingglish.LICENSE.txt', to: 'ocean/ingglish.LICENSE.txt' },
         { from: 'src/ocean/harbor-music.ogg', to: 'ocean/harbor-music.ogg' },
@@ -106,6 +108,13 @@ module.exports = {
       template: path.resolve(__dirname, '..', 'src', 'ocean', 'index.html'),
       filename: 'ocean/index.html',
       chunks: ['ocean'],
+      cache: false,
+      inject: false,
+    }),
+    new HtmlWebpackPlugin({
+      template: path.resolve(__dirname, '..', 'src', 'whats-new', 'index.html'),
+      filename: 'whats-new/index.html',
+      chunks: ['whats-new'],
       cache: false,
       inject: false,
     }),

@@ -1,5 +1,5 @@
 import type { RecordingHealth } from '../../types/recording-health.js';
-import { _ } from '../../lib/utils/i18n.js';
+import { presentRecordingHealth } from '../lib/action-presentation.js';
 
 const KEY = 'recordingHealth';
 class RecordingHealthService {
@@ -8,7 +8,6 @@ class RecordingHealthService {
   private started = false;
   private pending?: RecordingHealth;
   private writing = false;
-  private actionChannels = new Map<string, { running: boolean; pending?: () => Promise<void> }>();
   private notificationPending = false;
   private notifying = false;
 
@@ -70,7 +69,7 @@ class RecordingHealthService {
   }
 
   private present(): void {
-    this.updateAction(this.get());
+    presentRecordingHealth(this.state.phase);
     this.notificationPending = true;
     this.drainNotification();
   }
@@ -85,39 +84,5 @@ class RecordingHealthService {
     });
   }
 
-  // Each native API has its own one-in-flight/one-latest channel: a hung color
-  // or title operation cannot prevent a still-working badge from warning later.
-  private action(key: string, operation: () => Promise<void>): void {
-    let channel = this.actionChannels.get(key);
-    if (!channel) {
-      channel = { running: false };
-      this.actionChannels.set(key, channel);
-    }
-    channel.pending = operation;
-    const drain = () => {
-      if (channel.running || !channel.pending) return;
-      const next = channel.pending;
-      channel.pending = undefined;
-      channel.running = true;
-      void Promise.resolve().then(next).catch(() => {}).finally(() => {
-        channel.running = false;
-        drain();
-      });
-    };
-    drain();
-  }
-
-  private updateAction(state: RecordingHealth): void {
-    const warning = state.phase === 'error' || state.phase === 'unknown';
-    const title = state.phase === 'error'
-      ? _('recording_health_error', '记录异常：部分浏览记录可能未保存。')
-      : state.phase === 'recovered'
-        ? _('recording_health_recovered', '后续记录已保存；此前可能漏记的记录不会自动补回。')
-        : state.phase === 'unknown'
-          ? _('recording_health_unknown', '暂时无法确认记录状态。') : 'Navigraph';
-    this.action('badge', () => chrome.action.setBadgeText({ text: warning ? '!' : '' }));
-    this.action('color', () => chrome.action.setBadgeBackgroundColor({ color: '#b42318' }));
-    this.action('title', () => chrome.action.setTitle({ title }));
-  }
 }
 export const recordingHealth = new RecordingHealthService();

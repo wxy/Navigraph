@@ -5520,5 +5520,29 @@
   "ocean_underway": {
     "message": "{0} navires en mouvement",
     "description": "Ships moving at the same replay time"
+  },
+  "whats_new_title": {
+    "message": "Nouveautés"
+  },
+  "whats_new_history": {
+    "message": "Historique des mises à jour"
+  },
+  "whats_new_action_title": {
+    "message": "Navigraph · Mise à jour importante"
+  },
+  "whats_new_ocean_intro": {
+    "message": "Votre historique de navigation devient une carte marine. Chaque site est une île, chaque onglet un navire."
+  },
+  "whats_new_ocean_replay": {
+    "message": "Rejouez une journée et cliquez sur une île ou un navire pour voir le détail des visites."
+  },
+  "whats_new_ocean_save": {
+    "message": "Faites un clic droit sur la mer pour copier ou enregistrer la carte affichée."
+  },
+  "whats_new_continue": {
+    "message": "Ouvrir Navigraph"
+  },
+  "whats_new_continue_failed": {
+    "message": "Impossible d’ouvrir Navigraph. Réessayez."
   }
 }

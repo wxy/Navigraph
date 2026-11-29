@@ -5520,5 +5520,29 @@
   "ocean_underway": {
     "message": "배 {0}척 동시 항해 중",
     "description": "Ships moving at the same replay time"
+  },
+  "whats_new_title": {
+    "message": "새로운 기능"
+  },
+  "whats_new_history": {
+    "message": "업데이트 기록"
+  },
+  "whats_new_action_title": {
+    "message": "Navigraph · 중요 업데이트"
+  },
+  "whats_new_ocean_intro": {
+    "message": "브라우징 기록이 항해 지도가 됩니다. 각 웹사이트는 섬, 각 탭은 배가 됩니다."
+  },
+  "whats_new_ocean_replay": {
+    "message": "하루의 기록을 재생하고 섬이나 배를 클릭해 방문 세부 정보를 확인할 수 있습니다."
+  },
+  "whats_new_ocean_save": {
+    "message": "바다를 마우스 오른쪽 버튼으로 클릭해 현재 지도를 복사하거나 저장할 수 있습니다."
+  },
+  "whats_new_continue": {
+    "message": "Navigraph 열기"
+  },
+  "whats_new_continue_failed": {
+    "message": "Navigraph를 열 수 없습니다. 다시 시도해 주세요."
   }
 }

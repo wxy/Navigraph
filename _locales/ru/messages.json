@@ -5520,5 +5520,29 @@
   "ocean_underway": {
     "message": "{0} кораблей в пути",
     "description": "Ships moving at the same replay time"
+  },
+  "whats_new_title": {
+    "message": "Что нового"
+  },
+  "whats_new_history": {
+    "message": "История обновлений"
+  },
+  "whats_new_action_title": {
+    "message": "Navigraph · Важное обновление"
+  },
+  "whats_new_ocean_intro": {
+    "message": "Превратите историю посещений в морскую карту. Каждый сайт становится островом, а каждая вкладка — кораблём."
+  },
+  "whats_new_ocean_replay": {
+    "message": "Воспроизведите день и нажмите на остров или корабль, чтобы увидеть сведения о посещениях."
+  },
+  "whats_new_ocean_save": {
+    "message": "Щёлкните по морю правой кнопкой мыши, чтобы скопировать или сохранить текущую карту."
+  },
+  "whats_new_continue": {
+    "message": "Открыть Navigraph"
+  },
+  "whats_new_continue_failed": {
+    "message": "Не удалось открыть Navigraph. Попробуйте ещё раз."
   }
 }

@@ -5520,5 +5520,29 @@
   "ocean_underway": {
     "message": "{0} 艘船同时航行",
     "description": "Ships moving at the same replay time"
+  },
+  "whats_new_title": {
+    "message": "本次更新"
+  },
+  "whats_new_history": {
+    "message": "更新记录"
+  },
+  "whats_new_action_title": {
+    "message": "Navigraph · 有重要更新"
+  },
+  "whats_new_ocean_intro": {
+    "message": "把浏览记录变成航海图。一个网站是一座岛，一个标签页是一艘船。"
+  },
+  "whats_new_ocean_replay": {
+    "message": "按天回放，点击岛屿或船只查看访问详情。"
+  },
+  "whats_new_ocean_save": {
+    "message": "在海面点击右键，复制或保存当前航海图。"
+  },
+  "whats_new_continue": {
+    "message": "进入 Navigraph"
+  },
+  "whats_new_continue_failed": {
+    "message": "无法打开 Navigraph，请重试。"
   }
 }

@@ -334,11 +334,14 @@ input[type="range"]::-webkit-slider-thumb {
 
 footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 15px;
   margin-top: auto;
   padding: 20px 0;
 }
+
+#whats-new-link { text-align: center; text-decoration: none; }
 
 .btn {
   padding: 10px 20px;

@@ -15,6 +15,7 @@ import {
   
 export namespace BackgroundMessages {
   export interface GetRecordingHealthRequest extends BaseMessage { action: 'getRecordingHealth'; target: 'background'; }
+  export interface AcknowledgeWhatsNewRequest extends BaseMessage { action: 'acknowledgeWhatsNew'; target: 'background'; }
   export interface GetSessionPageRequest extends BaseMessage, GraphPageQuery { action: 'getSessionPage'; target: 'background'; }
   export interface GetWaterfallTimelineRequest extends BaseMessage {
     action: 'getWaterfallTimeline'; target: 'background'; sessionId: string; filters: GraphFilters;
@@ -571,6 +572,7 @@ export namespace BackgroundResponses {
  */
 export interface BackgroundAPI {
   getRecordingHealth: { request: BackgroundMessages.GetRecordingHealthRequest; response: BackgroundResponses.GetRecordingHealthResponse; };
+  acknowledgeWhatsNew: { request: BackgroundMessages.AcknowledgeWhatsNewRequest; response: BaseResponse; };
   getSessionPage: { request: BackgroundMessages.GetSessionPageRequest; response: BackgroundResponses.GetSessionPageResponse; };
   getWaterfallTimeline: { request: BackgroundMessages.GetWaterfallTimelineRequest; response: BackgroundResponses.GetWaterfallTimelineResponse; };
   getTreeDay: { request: BackgroundMessages.GetTreeDayRequest; response: BackgroundResponses.GetTreeDayResponse; };
