@@ -4,7 +4,7 @@
     "description": "扩展名称"
   },
   "appDescription": {
-    "message": "Explorez votre historique en arbre ou en cascade. Consultez et filtrez vos visites par date ou par session.",
+    "message": "Explorez votre historique en arbre, en cascade ou sur une carte marine. Rejouez vos visites de la journée.",
     "description": "扩展描述"
   },
   "background_message_service_not_initialized": {

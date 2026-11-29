@@ -4,7 +4,7 @@
     "description": "扩展名称"
   },
   "appDescription": {
-    "message": "Explore your browsing history in tree and waterfall views. Browse by date or session and filter recorded visits.",
+    "message": "Explore your browsing history in tree and waterfall views, or replay a day as a sea chart.",
     "description": "扩展描述"
   },
   "background_message_service_not_initialized": {

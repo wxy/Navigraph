@@ -4,7 +4,7 @@
     "description": "扩展名称"
   },
   "appDescription": {
-    "message": "탐색 기록을 트리와 워터폴에서 살펴보세요. 날짜나 세션을 선택해 방문 순서와 페이지의 연결을 확인할 수 있습니다.",
+    "message": "트리 뷰, 워터폴, 해도로 탐색 기록을 살펴보세요. 해도에서 사이트는 섬으로, 탭은 배로 표시됩니다.",
     "description": "扩展描述"
   },
   "background_message_service_not_initialized": {

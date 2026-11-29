@@ -4,7 +4,7 @@
     "description": "扩展名称"
   },
   "appDescription": {
-    "message": "以樹狀圖與瀑布圖回顧瀏覽記錄。依日期或工作階段查找造訪記錄，查看頁面關聯與造訪順序。",
+    "message": "以樹狀圖、瀑布圖與航海圖回顧瀏覽記錄。在航海圖上，網站化為島嶼，分頁化為船隻。",
     "description": "扩展描述"
   },
   "background_message_service_not_initialized": {

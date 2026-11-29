@@ -4,7 +4,7 @@
     "description": "扩展名称"
   },
   "appDescription": {
-    "message": "閲覧履歴をツリー図とウォーターフォール図で確認。日付やセッションを選び、訪問の順序やページ同士のつながりをたどれます。",
+    "message": "閲覧履歴をツリー図、ウォーターフォール図、海図で振り返れます。海図ではサイトが島に、タブが船になります。",
     "description": "扩展描述"
   },
   "background_message_service_not_initialized": {

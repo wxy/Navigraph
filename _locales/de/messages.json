@@ -4,7 +4,7 @@
     "description": "扩展名称"
   },
   "appDescription": {
-    "message": "Browserverlauf als Baum oder Wasserfall ansehen. Besuche nach Datum oder Sitzung öffnen und filtern.",
+    "message": "Browserverlauf als Baum, Wasserfall oder Seekarte ansehen. Spielen Sie die Besuche eines Tages ab.",
     "description": "扩展描述"
   },
   "background_message_service_not_initialized": {
