@@ -49,10 +49,36 @@ export function setupGraphCalendar(selector: CalendarSessionSelector, today: () 
 }
 
 export function setupGraphOptions(): void {
-  document.getElementById('graph-options')!.addEventListener('click', () => {
-    chrome.runtime.openOptionsPage(() => {
-      const error = chrome.runtime.lastError;
-      if (error) console.error('Unable to open Navigraph options', error.message);
+  const button = document.getElementById('graph-options')!;
+  button.setAttribute('aria-haspopup', 'dialog');
+  const dialog = document.createElement('dialog');
+  dialog.className = 'graph-options-dialog';
+  dialog.setAttribute('aria-labelledby', 'graph-options-title');
+  dialog.innerHTML = `
+    <form method="dialog" class="graph-options-heading">
+      <h2 id="graph-options-title"></h2>
+      <button class="graph-button" type="submit" autofocus></button>
+    </form>
+    <iframe></iframe>
+  `;
+  const title = _('graph_toolbar_options', '选项');
+  dialog.querySelector('h2')!.textContent = title;
+  dialog.querySelector('button')!.textContent = _('content_close', '关闭');
+  const frame = dialog.querySelector('iframe')!;
+  frame.title = title;
+  frame.addEventListener('load', () => {
+    // Escape in the settings document does not reach the enclosing dialog.
+    frame.contentDocument?.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !event.defaultPrevented && !event.isComposing) {
+        event.preventDefault();
+        dialog.close();
+      }
     });
+  });
+  frame.src = chrome.runtime.getURL('options/index.html?embedded=1');
+
+  button.addEventListener('click', () => {
+    if (!dialog.isConnected) document.body.append(dialog);
+    dialog.showModal();
   });
 }

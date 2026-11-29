@@ -12,6 +12,12 @@ const logger = new Logger('OptionsPage');
 const settingsService = getSettingsService();
 const oceanAuthor = document.querySelector<HTMLInputElement>('#ocean-chart-author')!;
 
+window.addEventListener('storage', event => {
+  if (event.key === OCEAN_AUTHOR_STORAGE_KEY && oceanAuthor.value === (event.oldValue ?? '')) {
+    oceanAuthor.value = event.newValue ?? '';
+  }
+});
+
 // 当前设置引用
 let currentSettings: NavigraphSettings = { ...DEFAULT_SETTINGS };
 let maxNodesEdited = false;
@@ -20,6 +26,9 @@ function effectiveMaxNodes(value: number): number {
 }
 
 document.addEventListener('DOMContentLoaded', async function(): Promise<void> {
+  if (new URLSearchParams(location.search).has('embedded')) {
+    document.documentElement.classList.add('options-embedded');
+  }
   document.getElementById('whats-new-link')!.hidden = !includesWhatsNew(chrome.runtime.getManifest().version);
   logger.log(_('options_dom_loaded_init_start', 'DOM已加载，开始初始化选项页...'));
 
