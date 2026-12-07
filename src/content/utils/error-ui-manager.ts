@@ -21,7 +21,7 @@ const ErrorUIManager = {
       const errorContainer = document.getElementById("navigraph-error");
       if (!errorContainer) {
         logger.error(_('content_error_container_not_found', '找不到错误UI容器，降级到alert'));
-        this.showNativeAlert(_("content_extension_error", "Navigraph 扩展错误:"), formattedMessage);
+        this.showNativeAlert(_("content_extension_error", "BrowseChart 扩展错误:"), formattedMessage);
         return;
       }
 

@@ -147,7 +147,7 @@ async function initialize(): Promise<void> {
       : _('ocean_plate_mine', '我的航海轨迹');
     const date = graphDateFormat.format(dayData?.start ?? requestedDay ?? Date.now());
     paintNameplate(nameplate, title, date);
-    nameplate.setAttribute('aria-label', `Navigraph · ${title} · ${date}`);
+    nameplate.setAttribute('aria-label', `BrowseChart · ${title} · ${date}`);
   }
 
   function revealNameplate(): void {
@@ -522,7 +522,7 @@ async function initialize(): Promise<void> {
     author = event.newValue ?? '';
     renderNameplate();
   });
-  void document.fonts.load(nameplateFont, 'Navigraph').then(renderNameplate, error => {
+  void document.fonts.load(nameplateFont, 'BrowseChart').then(renderNameplate, error => {
     console.warn('Unable to load the sea chart nameplate font', error);
   });
   const image = document.querySelector<HTMLCanvasElement>('#ocean-image')!;

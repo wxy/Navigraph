@@ -1,4 +1,4 @@
-Navigraph: 브라우징 기록 시각화
+BrowseChart: 브라우징 기록 시각화
 ===
 
 > 브라우징 경로와 웹 탐색 기록을 직관적으로 시각화하여 정보 흐름을 이해하고 브라우징 경로를 기억하는 데 도움을 줍니다.
@@ -13,7 +13,7 @@ Navigraph: 브라우징 기록 시각화
 
 ### 빠른 시작
 
-1. 확장 프로그램 페이지 열기(도구 모음의 Navigraph 아이콘 클릭).
+1. 확장 프로그램 페이지 열기(도구 모음의 BrowseChart 아이콘 클릭).
 2. 상단 날짜를 눌러 달력을 엽니다. 트리 보기에서는 날짜를, 워터폴 보기에서는 세션을 선택합니다. 옆 버튼으로 보기를 바꿀 수 있습니다.
 3. 오른쪽 위에서 필터를 열고 조건을 선택합니다. 도구 모음에서 기록 수를 확인하고 숨긴 기록을 표시하거나 필터를 복원할 수 있습니다.
 4. 노드를 클릭하여 세부 정보를 확인할 수 있음.
@@ -24,12 +24,12 @@ Navigraph: 브라우징 기록 시각화
 
 #### Chrome 웹 스토어에서
 
-1. [Chrome 웹 스토어 Navigraph 페이지](https://chrome.google.com/webstore/detail/navigraph/jfjgdldpgmnhclffkkcnbhleijeopkhi) 방문
+1. [Chrome 웹 스토어 BrowseChart 페이지](https://chrome.google.com/webstore/detail/navigraph/jfjgdldpgmnhclffkkcnbhleijeopkhi) 방문
 2. "Chrome에 추가" 클릭
 
 #### Edge 애드온 스토어에서
 
-1. [Edge 애드온 스토어 Navigraph 페이지](https://microsoftedge.microsoft.com/addons/detail/ibcpeknflplfaljendadfkhmflhfnhdh) 방문
+1. [Edge 애드온 스토어 BrowseChart 페이지](https://microsoftedge.microsoft.com/addons/detail/ibcpeknflplfaljendadfkhmflhfnhdh) 방문
 2. "받기"를 클릭하여 확장 프로그램 설치
 
 ### 그래프 도구 모음
@@ -40,7 +40,7 @@ Navigraph: 브라우징 기록 시각화
 
 ### 뷰 상호작용
 
-Navigraph는 트리 다이어그램과 워터폴 다이어그램이라는 두 가지 보완적인 뷰를 제공합니다.
+BrowseChart는 트리 다이어그램과 워터폴 다이어그램이라는 두 가지 보완적인 뷰를 제공합니다.
 
 #### 트리 다이어그램
 
@@ -89,14 +89,14 @@ v1.1.0 이후 주요 변경 사항:
 
 ### 로컬 개발 및 빌드
 
-1. 리포지토리를 클론: `git clone https://github.com/wxy/Navigraph.git`
+1. 리포지토리를 클론: `git clone https://github.com/wxy/BrowseChart.git`
 2. 종속성 설치: `npm install`
 3. 빌드: `npm run build`
 4. Chrome (`chrome://extensions/`)에서 미패키지 확장 프로그램을 로드하고, `dist` 디렉토리를 선택
 
 ### 이슈 및 연락처
 
-GitHub Issues에서 버그 또는 기능 요청 제출: https://github.com/wxy/Navigraph/issues
+GitHub Issues에서 버그 또는 기능 요청 제출: https://github.com/wxy/BrowseChart/issues
 
 ### 기여 가이드라인
 

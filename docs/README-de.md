@@ -1,4 +1,4 @@
-Navigraph: Visualisierung des Browserverlaufs
+BrowseChart: Visualisierung des Browserverlaufs
 ===
 
 > Visualisieren Sie intuitiv Ihre Browserpfade und den Verlauf der Webnavigation, um den Informationsfluss zu verstehen und sich an Ihre Browserrouten zu erinnern.
@@ -13,7 +13,7 @@ Navigraph: Visualisierung des Browserverlaufs
 
 ### Schnellstart
 
-1. Öffnen Sie die Erweiterungsseite (klicken Sie auf das Navigraph-Symbol in der Symbolleiste).
+1. Öffnen Sie die Erweiterungsseite (klicken Sie auf das BrowseChart-Symbol in der Symbolleiste).
 2. Öffnen Sie den Kalender über das Datum in der oberen Leiste. Wählen Sie im Baum einen Tag und im Wasserfall eine Sitzung. Mit den danebenliegenden Tasten wechseln Sie die Ansicht.
 3. Öffnen Sie Filter oben rechts. Die Leiste zeigt die Anzahl der Einträge und bietet Zugriff auf ausgeblendete Einträge oder die Wiederherstellung der Filter.
 4. Klicken Sie auf Knoten, um detaillierte Informationen anzuzeigen.
@@ -24,12 +24,12 @@ Navigraph: Visualisierung des Browserverlaufs
 
 #### Aus dem Chrome Web Store
 
-1. Besuchen Sie die [Navigraph-Seite im Chrome Web Store](https://chrome.google.com/webstore/detail/navigraph/jfjgdldpgmnhclffkkcnbhleijeopkhi)
+1. Besuchen Sie die [BrowseChart-Seite im Chrome Web Store](https://chrome.google.com/webstore/detail/navigraph/jfjgdldpgmnhclffkkcnbhleijeopkhi)
 2. Klicken Sie auf "Zu Chrome hinzufügen"
 
 #### Aus dem Microsoft Edge Add-ons Store
 
-1. Besuchen Sie die [Navigraph-Seite im Microsoft Edge Add-ons Store](https://microsoftedge.microsoft.com/addons/detail/ibcpeknflplfaljendadfkhmflhfnhdh)
+1. Besuchen Sie die [BrowseChart-Seite im Microsoft Edge Add-ons Store](https://microsoftedge.microsoft.com/addons/detail/ibcpeknflplfaljendadfkhmflhfnhdh)
 2. Klicken Sie auf "Abrufen", um die Erweiterung zu installieren
 
 ### Symbolleiste
@@ -40,7 +40,7 @@ Navigraph: Visualisierung des Browserverlaufs
 
 ### Ansichtsinteraktionen
 
-Navigraph bietet zwei komplementäre Ansichten: Baumdiagramm und Wasserfalldiagramm.
+BrowseChart bietet zwei komplementäre Ansichten: Baumdiagramm und Wasserfalldiagramm.
 
 #### Baumdiagramm
 
@@ -89,14 +89,14 @@ Wesentliche Änderungen seit v1.1.0:
 
 ### Lokale Entwicklung und Build
 
-1. Klonen Sie das Repository: `git clone https://github.com/wxy/Navigraph.git`
+1. Klonen Sie das Repository: `git clone https://github.com/wxy/BrowseChart.git`
 2. Installieren Sie Abhängigkeiten: `npm install`
 3. Build: `npm run build`
 4. Laden Sie die nicht gepackte Erweiterung in Chrome (`chrome://extensions/`) und wählen Sie das Verzeichnis `dist`
 
 ### Probleme und Kontakt
 
-Reichen Sie Fehler oder Funktionsanforderungen in GitHub Issues ein: https://github.com/wxy/Navigraph/issues
+Reichen Sie Fehler oder Funktionsanforderungen in GitHub Issues ein: https://github.com/wxy/BrowseChart/issues
 
 ### Beitragsrichtlinien
 

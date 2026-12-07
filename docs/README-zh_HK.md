@@ -1,4 +1,4 @@
-Navigraph: 可視化瀏覽歷史記錄
+BrowseChart: 可視化瀏覽歷史記錄
 ===
 
 > 直觀地可視化您的瀏覽路徑和網頁導航歷史，幫助您理解資訊流動和記憶瀏覽軌跡。
@@ -13,7 +13,7 @@ Navigraph: 可視化瀏覽歷史記錄
 
 ### 快速開始
 
-1. 開啟擴充頁面（點擊工具列中的 Navigraph 圖示）。
+1. 開啟擴充頁面（點擊工具列中的 BrowseChart 圖示）。
 2. 點擊頂部工具列的日期以開啟月曆。樹形圖選日期，瀑布圖選會話。旁邊的按鈕可以切換視圖。
 3. 點擊右上角「篩選」以勾選條件。工具列顯示記錄數，亦可切換隱藏記錄或恢復篩選。
 4. 節點可以點擊查看詳細資訊。
@@ -24,12 +24,12 @@ Navigraph: 可視化瀏覽歷史記錄
 
 #### 從 Chrome 網上應用店
 
-1. 造訪 [Chrome 網上應用店 Navigraph 頁面](https://chrome.google.com/webstore/detail/navigraph/jfjgdldpgmnhclffkkcnbhleijeopkhi)
+1. 造訪 [Chrome 網上應用店 BrowseChart 頁面](https://chrome.google.com/webstore/detail/navigraph/jfjgdldpgmnhclffkkcnbhleijeopkhi)
 2. 點擊「新增至 Chrome」。
 
 #### 從 Edge 附加元件商店
 
-1. 造訪 [Edge 附加元件商店 Navigraph 頁面](https://microsoftedge.microsoft.com/addons/detail/ibcpeknflplfaljendadfkhmflhfnhdh)
+1. 造訪 [Edge 附加元件商店 BrowseChart 頁面](https://microsoftedge.microsoft.com/addons/detail/ibcpeknflplfaljendadfkhmflhfnhdh)
 2. 點擊「取得」以安裝擴充。
 
 ### 圖譜工具列
@@ -40,7 +40,7 @@ Navigraph: 可視化瀏覽歷史記錄
 
 ### 視圖互動
 
-Navigraph 提供兩種互補視圖：樹形圖和瀑布圖。
+BrowseChart 提供兩種互補視圖：樹形圖和瀑布圖。
 
 #### 樹形圖
 
@@ -89,14 +89,14 @@ Navigraph 提供兩種互補視圖：樹形圖和瀑布圖。
 
 ### 本地開發與建置
 
-1. 複製倉庫：`git clone https://github.com/wxy/Navigraph.git`
+1. 複製倉庫：`git clone https://github.com/wxy/BrowseChart.git`
 2. 安裝依賴：`npm install`
 3. 建置：`npm run build`
 4. 在 Chrome (`chrome://extensions/`) 載入未封裝擴充，選擇 `dist` 目錄。
 
 ### 議題與聯絡
 
-在 GitHub Issues 提交 Bug 或功能請求： https://github.com/wxy/Navigraph/issues
+在 GitHub Issues 提交 Bug 或功能請求： https://github.com/wxy/BrowseChart/issues
 
 ### 貢獻指南
 

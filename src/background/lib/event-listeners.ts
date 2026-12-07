@@ -17,9 +17,9 @@ export function setupEventListeners(): void {
   
   // 处理扩展图标点击事件
   chrome.action.onClicked.addListener(() => {
-    logger.log(_('icon_clicked', '导航图谱（Navigraph）扩展图标被点击'));
+    logger.log(_('icon_clicked', 'BrowseChart 扩展图标被点击'));
     void openNavigraph().catch(error => {
-      logger.error(_('open_tab_failed', '打开导航图谱页面失败'), error instanceof Error ? error.message : String(error));
+      logger.error(_('open_tab_failed', '打开 BrowseChart 页面失败'), error instanceof Error ? error.message : String(error));
     });
   });
   restoreAnnouncement();
@@ -30,7 +30,7 @@ export function setupEventListeners(): void {
  */
 function handleExtensionInstalled(details: chrome.runtime.InstalledDetails): void {
   if (details.reason === 'install') {
-    logger.log(_('extension_installed', '导航图谱（Navigraph）扩展首次安装'));
+    logger.log(_('extension_installed', 'BrowseChart 扩展首次安装'));
     
     // 显示欢迎页面或教程
     chrome.tabs.create({
@@ -38,7 +38,7 @@ function handleExtensionInstalled(details: chrome.runtime.InstalledDetails): voi
       active: true
     });
   } else if (details.reason === 'update') {
-    logger.log(_('extension_updated', '导航图谱（Navigraph）扩展已更新到版本 {0}'), chrome.runtime.getManifest().version);
+    logger.log(_('extension_updated', 'BrowseChart 扩展已更新到版本 {0}'), chrome.runtime.getManifest().version);
     announceExtensionUpdate(details.previousVersion);
   }
 }
@@ -53,13 +53,13 @@ export async function openNavigraph(): Promise<void> {
   });
 
   if (existingTab?.id) {
-    logger.log(_('tab_exists', '导航图谱页面已打开，切换到该标签页'));
+    logger.log(_('tab_exists', 'BrowseChart 页面已打开，切换到该标签页'));
     await chrome.tabs.update(existingTab.id, { active: true });
     if (existingTab.windowId) {
       await chrome.windows.update(existingTab.windowId, { focused: true });
     }
   } else {
-    logger.log(_('create_new_tab', '创建新导航图谱页面'));
+    logger.log(_('create_new_tab', '新建 BrowseChart 页面'));
     await chrome.tabs.create({ url: indexUrl });
   }
 }

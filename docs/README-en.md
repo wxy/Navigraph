@@ -1,4 +1,4 @@
-Navigraph: Visualizing Browsing History
+BrowseChart: Visualizing Browsing History
 ===
 
 > Intuitively visualize your browsing paths and web navigation history to understand the flow of information and help recall your browsing routes.
@@ -13,7 +13,7 @@ Navigraph: Visualizing Browsing History
 
 ### Quick Start
 
-1. Open the extension page (click the Navigraph icon in the toolbar).
+1. Open the extension page (click the BrowseChart icon in the toolbar).
 2. Use the date in the top toolbar to open the calendar. Pick a day in Tree view or a session in Waterfall view. Use the adjacent buttons to switch views.
 3. Open Filter on the right to select conditions. The record count and Hidden or Restore filters controls are in the top toolbar.
 4. Click on nodes to view detailed information.
@@ -24,12 +24,12 @@ Navigraph: Visualizing Browsing History
 
 #### From Chrome Web Store
 
-1. Visit the [Navigraph page on Chrome Web Store](https://chrome.google.com/webstore/detail/navigraph/jfjgdldpgmnhclffkkcnbhleijeopkhi)
+1. Visit the [BrowseChart page on Chrome Web Store](https://chrome.google.com/webstore/detail/navigraph/jfjgdldpgmnhclffkkcnbhleijeopkhi)
 2. Click "Add to Chrome"
 
 #### From Edge Add-ons Store
 
-1. Visit the [Navigraph page on Edge Add-ons Store](https://microsoftedge.microsoft.com/addons/detail/ibcpeknflplfaljendadfkhmflhfnhdh)
+1. Visit the [BrowseChart page on Edge Add-ons Store](https://microsoftedge.microsoft.com/addons/detail/ibcpeknflplfaljendadfkhmflhfnhdh)
 2. Click "Get" to install the extension
 
 ### Graph toolbar
@@ -40,7 +40,7 @@ Navigraph: Visualizing Browsing History
 
 ### View Interactions
 
-Navigraph provides two complementary views: Tree Diagram and Waterfall Diagram.
+BrowseChart provides two complementary views: Tree Diagram and Waterfall Diagram.
 
 #### Tree Diagram
 
@@ -89,14 +89,14 @@ Major changes since v1.1.0:
 
 ### Local Development and Build
 
-1. Clone the repository: `git clone https://github.com/wxy/Navigraph.git`
+1. Clone the repository: `git clone https://github.com/wxy/BrowseChart.git`
 2. Install dependencies: `npm install`
 3. Build: `npm run build`
 4. Load the unpacked extension in Chrome (`chrome://extensions/`) and select the `dist` directory
 
 ### Issues and Contact
 
-Submit bugs or feature requests on GitHub Issues: https://github.com/wxy/Navigraph/issues
+Submit bugs or feature requests on GitHub Issues: https://github.com/wxy/BrowseChart/issues
 
 ### Contribution Guidelines
 

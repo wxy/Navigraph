@@ -1,4 +1,4 @@
-Navigraph: 可视化浏览历史记录
+BrowseChart: 可视化浏览历史记录
 ===
 
 > 直观地可视化您的浏览路径和网页导航历史，帮助您理解信息流动和记忆浏览轨迹。
@@ -13,7 +13,7 @@ Navigraph: 可视化浏览历史记录
 
 ### 快速开始
 
-1. 打开扩展页面（点击工具栏中的 Navigraph 图标）。
+1. 打开扩展页面（点击工具栏中的 BrowseChart 图标）。
 2. 点击顶栏日期展开月历。树形图选日期，瀑布图选会话。旁边的按钮可直接切换视图。
 3. 点击右上角「筛选」勾选条件。顶栏同时显示记录数，提供「已隐藏」和「恢复筛选」操作。
 4. 节点可以点击查看详情。
@@ -24,12 +24,12 @@ Navigraph: 可视化浏览历史记录
 
 #### 从 Chrome 网上应用店
 
-1. 访问 [Chrome 网上应用商店 Navigraph 页面](https://chrome.google.com/webstore/detail/navigraph/jfjgdldpgmnhclffkkcnbhleijeopkhi)
+1. 访问 [Chrome 网上应用商店 BrowseChart 页面](https://chrome.google.com/webstore/detail/navigraph/jfjgdldpgmnhclffkkcnbhleijeopkhi)
 2. 点击“添加至 Chrome”。
 
 #### 从 Edge 网上应用店
 
-1. 访问 [Edge 网上应用商店 Navigraph 页面](https://microsoftedge.microsoft.com/addons/detail/ibcpeknflplfaljendadfkhmflhfnhdh)
+1. 访问 [Edge 网上应用商店 BrowseChart 页面](https://microsoftedge.microsoft.com/addons/detail/ibcpeknflplfaljendadfkhmflhfnhdh)
 2. 点击“获取”以安装扩展。
 
 ### 图谱工具栏
@@ -40,7 +40,7 @@ Navigraph: 可视化浏览历史记录
 
 ### 视图交互
 
-概述：Navigraph 提供两种互补视图：树形图和瀑布图。
+概述：BrowseChart 提供两种互补视图：树形图和瀑布图。
 
 #### 树形图
 
@@ -89,14 +89,14 @@ Navigraph: 可视化浏览历史记录
 
 ### 本地开发与构建
 
-1. 克隆仓库：`git clone https://github.com/wxy/Navigraph.git`
+1. 克隆仓库：`git clone https://github.com/wxy/BrowseChart.git`
 2. 安装依赖：`npm install`
 3. 构建：`npm run build`
 4. 在 Chrome (`chrome://extensions/`) 中加载未打包扩展，选择 `dist` 目录。
 
 ### 议题与联系
 
-在 GitHub Issues 提交 Bug 或功能请求： https://github.com/wxy/Navigraph/issues
+在 GitHub Issues 提交 Bug 或功能请求： https://github.com/wxy/BrowseChart/issues
 
 ### 贡献指南
 

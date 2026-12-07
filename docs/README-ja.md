@@ -1,4 +1,4 @@
-Navigraph: ブラウジング履歴の可視化
+BrowseChart: ブラウジング履歴の可視化
 ===
 
 > あなたのブラウジング経路とウェブナビゲーション履歴を直感的に可視化し、情報の流れを理解し、ブラウジングの軌跡を記憶するのに役立ちます。
@@ -13,7 +13,7 @@ Navigraph: ブラウジング履歴の可視化
 
 ### クイックスタート
 
-1. 拡張機能ページを開く（ツールバーの Navigraph アイコンをクリック）。
+1. 拡張機能ページを開く（ツールバーの BrowseChart アイコンをクリック）。
 2. 上部の日付をクリックしてカレンダーを開きます。ツリー図では日付、ウォーターフォール図ではセッションを選びます。隣のボタンでビューを切り替えます。
 3. 右上のフィルターを開いて条件を選びます。ツールバーで記録数の確認、非表示記録の表示、フィルターの復元ができます。
 4. ノードをクリックして詳細を表示できます。
@@ -24,12 +24,12 @@ Navigraph: ブラウジング履歴の可視化
 
 #### Chrome ウェブストアから
 
-1. [Chrome ウェブストア Navigraph ページ](https://chrome.google.com/webstore/detail/navigraph/jfjgdldpgmnhclffkkcnbhleijeopkhi) にアクセス
+1. [Chrome ウェブストア BrowseChart ページ](https://chrome.google.com/webstore/detail/navigraph/jfjgdldpgmnhclffkkcnbhleijeopkhi) にアクセス
 2. 「Chrome に追加」をクリック
 
 #### Edge アドオンストアから
 
-1. [Edge アドオンストア Navigraph ページ](https://microsoftedge.microsoft.com/addons/detail/ibcpeknflplfaljendadfkhmflhfnhdh) にアクセス
+1. [Edge アドオンストア BrowseChart ページ](https://microsoftedge.microsoft.com/addons/detail/ibcpeknflplfaljendadfkhmflhfnhdh) にアクセス
 2. 「取得」をクリックして拡張機能をインストール
 
 ### グラフのツールバー
@@ -40,7 +40,7 @@ Navigraph: ブラウジング履歴の可視化
 
 ### ビューのインタラクション
 
-Navigraph は、ツリー図とウォーターフォール図という 2 つの補完的なビューを提供します。
+BrowseChart は、ツリー図とウォーターフォール図という 2 つの補完的なビューを提供します。
 
 #### ツリー図
 
@@ -89,14 +89,14 @@ v1.1.0 以降の主な変更：
 
 ### ローカル開発とビルド
 
-1. リポジトリをクローン：`git clone https://github.com/wxy/Navigraph.git`
+1. リポジトリをクローン：`git clone https://github.com/wxy/BrowseChart.git`
 2. 依存関係をインストール：`npm install`
 3. ビルド：`npm run build`
 4. Chrome (`chrome://extensions/`) で未パッケージ拡張機能を読み込み、`dist` ディレクトリを選択
 
 ### イシューと連絡先
 
-GitHub Issues でバグや機能リクエストを送信：https://github.com/wxy/Navigraph/issues
+GitHub Issues でバグや機能リクエストを送信：https://github.com/wxy/BrowseChart/issues
 
 ### 貢献ガイドライン
 

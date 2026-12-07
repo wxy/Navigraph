@@ -1,5 +1,5 @@
 /**
- * Navigraph - 浏览历史可视化扩展
+ * BrowseChart - 浏览历史可视化扩展
  * 主入口文件
  */
 
@@ -63,7 +63,7 @@ async function openOptionsInExistingGraph(): Promise<boolean> {
    */
   async function initialize() {
     // 开始初始化
-    logger.log(_('content_init_start', '开始初始化 Navigraph 可视化…'));
+    logger.log(_('content_init_start', '开始初始化 BrowseChart 可视化…'));
 
     try {
       // 初始化配置管理器
@@ -143,7 +143,7 @@ async function openOptionsInExistingGraph(): Promise<boolean> {
       setupPageActivityListeners();
 
       // 所有初始化逻辑完成
-      logger.log(_('content_init_complete', 'Navigraph 可视化初始化完成'));
+      logger.log(_('content_init_complete', 'BrowseChart 可视化初始化完成'));
     } catch (error) {
       // 处理错误逻辑保持不变
       logger.error(_('content_init_error', '初始化过程中发生错误: {0}'), error);
@@ -219,7 +219,7 @@ async function openOptionsInExistingGraph(): Promise<boolean> {
   console.error('Critical error in content script:', error);
   // 尝试提供可见的错误反馈
   try {
-    const msg = 'Navigraph extension error: ' + (error instanceof Error ? error.message : String(error));
+    const msg = 'BrowseChart extension error: ' + (error instanceof Error ? error.message : String(error));
     if (document.body) {
       const container = document.createElement('div');
       container.style.cssText = 'position:fixed;top:10px;right:10px;background:red;color:white;padding:10px;border-radius:5px;z-index:100000;';
@@ -236,7 +236,7 @@ async function openOptionsInExistingGraph(): Promise<boolean> {
     }
   } catch (e) {
     // 最后的后备方案 - 至少显示一个警告
-    setTimeout(() => alert('Navigraph extension error: ' + (error instanceof Error ? error.message : String(error))), 1000);
+    setTimeout(() => alert('BrowseChart extension error: ' + (error instanceof Error ? error.message : String(error))), 1000);
   }
 });
 
