@@ -50,7 +50,7 @@ export function paintNameplate(canvas: HTMLCanvasElement, title: string, date: s
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#ffe4ab';
   ctx.font = FONT;
-  ctx.fillText('Navigraph', 144, 39);
+  ctx.fillText('BrowseChart', 144, 39);
   ctx.fillStyle = '#f9ebd0';
   ctx.font = '600 13px Georgia, "Songti SC", serif';
   ctx.fillText(title, 144, 69, 246);

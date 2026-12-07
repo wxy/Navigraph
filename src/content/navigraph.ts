@@ -134,7 +134,7 @@
      */
     async function init(): Promise<void> {
       if (DEBUG) {
-        console.log('Navigraph: Navigation graph initialization started');
+        console.log('BrowseChart: Navigation graph initialization started');
       }
       
       try {
@@ -166,7 +166,7 @@
     
     // Execute initialization function immediately
     await init();
-    console.log('Navigraph: Navigation graph loaded');
+    console.log('BrowseChart: Navigation graph loaded');
   } catch (error) {
     if (DEBUG) {
       console.error('Navigation graph loading failed:', error);

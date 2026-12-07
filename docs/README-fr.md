@@ -1,4 +1,4 @@
-Navigraph : Visualisation de l'historique de navigation
+BrowseChart : Visualisation de l'historique de navigation
 ===
 
 > Visualisez intuitivement vos chemins de navigation et l'historique de navigation web pour comprendre le flux d'informations et vous aider à vous souvenir de vos itinéraires de navigation.
@@ -13,7 +13,7 @@ Navigraph : Visualisation de l'historique de navigation
 
 ### Démarrage rapide
 
-1. Ouvrez la page de l'extension (cliquez sur l'icône Navigraph dans la barre d'outils).
+1. Ouvrez la page de l'extension (cliquez sur l'icône BrowseChart dans la barre d'outils).
 2. Cliquez sur la date dans la barre supérieure pour ouvrir le calendrier. Choisissez un jour dans l’arbre ou une session dans la cascade. Les boutons voisins permettent de changer de vue.
 3. Ouvrez les filtres en haut à droite pour sélectionner des conditions. La barre indique le nombre d’entrées et permet d’afficher les entrées masquées ou de rétablir les filtres.
 4. Cliquez sur les nœuds pour afficher des informations détaillées.
@@ -24,12 +24,12 @@ Navigraph : Visualisation de l'historique de navigation
 
 #### Depuis le Chrome Web Store
 
-1. Visitez la [page Navigraph sur le Chrome Web Store](https://chrome.google.com/webstore/detail/navigraph/jfjgdldpgmnhclffkkcnbhleijeopkhi)
+1. Visitez la [page BrowseChart sur le Chrome Web Store](https://chrome.google.com/webstore/detail/navigraph/jfjgdldpgmnhclffkkcnbhleijeopkhi)
 2. Cliquez sur "Ajouter à Chrome"
 
 #### Depuis le Microsoft Edge Add-ons Store
 
-1. Visitez la [page Navigraph sur le Microsoft Edge Add-ons Store](https://microsoftedge.microsoft.com/addons/detail/ibcpeknflplfaljendadfkhmflhfnhdh)
+1. Visitez la [page BrowseChart sur le Microsoft Edge Add-ons Store](https://microsoftedge.microsoft.com/addons/detail/ibcpeknflplfaljendadfkhmflhfnhdh)
 2. Cliquez sur "Obtenir" pour installer l'extension
 
 ### Barre du graphique
@@ -40,7 +40,7 @@ Navigraph : Visualisation de l'historique de navigation
 
 ### Interactions avec les vues
 
-Navigraph propose deux vues complémentaires : le diagramme en arbre et le diagramme en cascade.
+BrowseChart propose deux vues complémentaires : le diagramme en arbre et le diagramme en cascade.
 
 #### Diagramme en arbre
 

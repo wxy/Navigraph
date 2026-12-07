@@ -1,11 +1,11 @@
-Navigraph: Visualize Your Browsing History（可视化浏览历史记录）
+BrowseChart: Visualize Your Browsing History（可视化浏览历史记录）
 ===
 
 > Visualize your browsing paths and navigation history intuitively, helping you understand information flow and remember browsing trajectories.
 >
 > 直观地可视化您的浏览路径和网页导航历史，帮助您理解信息流动和记忆浏览轨迹。
 
-![Navigraph](images/logo-128.png)
+![BrowseChart](images/logo-128.png)
 
 ![JavaScript](https://img.shields.io/badge/language-JavaScript-blue?style=for-the-badge&color=2196F4)
 ![GitHub License](https://img.shields.io/github/license/wxy/Navigraph?style=for-the-badge&color=2196F4)

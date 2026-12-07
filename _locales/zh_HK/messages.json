@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "導航圖譜(Navigraph)：視覺化瀏覽歷史",
+    "message": "BrowseChart：視覺化瀏覽歷史",
     "description": "扩展名称"
   },
   "appDescription": {
@@ -12,7 +12,7 @@
     "description": "消息服务未初始化错误"
   },
   "background_init_failed": {
-    "message": "導航圖譜後台初始化失敗",
+    "message": "BrowseChart 後台初始化失敗",
     "description": "后台初始化失败错误"
   },
   "background_session_manager_init_start": {
@@ -40,11 +40,11 @@
     "description": "会话管理器消息处理程序注册开始日志"
   },
   "background_init_complete": {
-    "message": "導航圖譜後台初始化成功",
+    "message": "BrowseChart 後台初始化成功",
     "description": "后台初始化成功日志"
   },
   "background_startup_begin": {
-    "message": "Navigraph 後台腳本啟動",
+    "message": "BrowseChart 後台腳本啟動",
     "description": "后台脚本启动消息"
   },
   "background_init_start": {
@@ -52,7 +52,7 @@
     "description": "后台服务初始化开始"
   },
   "debug_menu_title": {
-    "message": "🐞 Navigraph調試工具",
+    "message": "🐞 BrowseChart 調試工具",
     "description": "调试工具的上下文菜单标题"
   },
   "debug_menu_check_data": {
@@ -92,27 +92,27 @@
     "description": "当无法获取具体错误信息时的默认错误描述"
   },
   "extension_installed": {
-    "message": "導航圖譜（Navigraph）擴充功能首次安裝",
+    "message": "BrowseChart 擴充功能首次安裝",
     "description": "扩展首次安装时的日志消息"
   },
   "extension_updated": {
-    "message": "導航圖譜（Navigraph）擴充功能已更新至版本 {0}",
+    "message": "BrowseChart 擴充功能已更新至版本 {0}",
     "description": "扩展更新时的日志消息，{0}为版本号"
   },
   "icon_clicked": {
-    "message": "導航圖譜（Navigraph）擴充圖示被點擊",
+    "message": "BrowseChart 擴充圖示被點擊",
     "description": "用户点击扩展图标时的日志消息"
   },
   "tab_exists": {
-    "message": "導航圖譜頁面已打開，切換到該標籤頁",
+    "message": "BrowseChart 頁面已打開，切換到該標籤頁",
     "description": "当导航图谱页面已打开并切换到该页面时的日志消息"
   },
   "create_new_tab": {
-    "message": "建立新導航圖譜頁面",
+    "message": "建立 BrowseChart 頁面",
     "description": "创建新导航图谱页面时的日志消息"
   },
   "open_tab_failed": {
-    "message": "開啟導航圖譜頁面失敗",
+    "message": "開啟 BrowseChart 頁面失敗",
     "description": "打开导航图谱页面失败时的错误日志"
   },
   "bg_message_service_initialized": {
@@ -1972,11 +1972,11 @@
     "description": "清除数据失败提示"
   },
   "content_title": {
-    "message": "導航圖譜",
+    "message": "BrowseChart",
     "description": "页面标题"
   },
   "content_heading": {
-    "message": "導航圖譜",
+    "message": "BrowseChart",
     "description": "页面标题文本"
   },
   "content_prev_month_title": {
@@ -2132,7 +2132,7 @@
     "description": "一般初始化失败错误消息"
   },
   "content_extension_error": {
-    "message": "Navigraph 擴充錯誤:",
+    "message": "BrowseChart 擴充錯誤:",
     "description": "扩展错误通用前缀"
   },
   "content_startup_error": {
@@ -2140,7 +2140,7 @@
     "description": "内容脚本启动初始化失败错误日志"
   },
   "content_init_start": {
-    "message": "開始初始化 Navigraph 視覺化…",
+    "message": "開始初始化 BrowseChart 視覺化…",
     "description": "内容脚本初始化开始日志"
   },
   "content_config_init_start": {
@@ -2204,7 +2204,7 @@
     "description": "开始设置页面活动监听器的日志消息"
   },
   "content_init_complete": {
-    "message": "Navigraph 視覺化初始化完成",
+    "message": "BrowseChart 視覺化初始化完成",
     "description": "所有初始化逻辑完成的日志消息"
   },
   "content_init_error": {
@@ -4176,11 +4176,11 @@
     "description": "URLUtils.extractTitle 中无法提取标题时的默认文本"
   },
   "options_head_title": {
-    "message": "導航圖譜(Navigraph) 設定",
+    "message": "BrowseChart 設定",
     "description": "页面 <title> 标签文本"
   },
   "options_header": {
-    "message": "導航圖譜(Navigraph) 設定",
+    "message": "BrowseChart 設定",
     "description": "页面主标题 <h1> 文本"
   },
   "options_header_subtitle": {
@@ -5528,7 +5528,7 @@
     "message": "更新記錄"
   },
   "whats_new_action_title": {
-    "message": "Navigraph · 有重要更新"
+    "message": "BrowseChart · 有重要更新"
   },
   "whats_new_ocean_intro": {
     "message": "將瀏覽記錄變成航海圖。每個網站是一座島，每個分頁是一艘船。"
@@ -5540,9 +5540,9 @@
     "message": "在海面按右鍵，複製或儲存目前的航海圖。"
   },
   "whats_new_continue": {
-    "message": "開啟 Navigraph"
+    "message": "開啟 BrowseChart"
   },
   "whats_new_continue_failed": {
-    "message": "未能開啟 Navigraph，請重試。"
+    "message": "未能開啟 BrowseChart，請重試。"
   }
 }

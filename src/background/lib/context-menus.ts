@@ -30,7 +30,7 @@ function setupDebugContextMenu(): void {
     // 创建父级菜单
     chrome.contextMenus.create({
       id: 'navigraph-debug',
-      title: _('debug_menu_title', '🐞 Navigraph调试工具'),
+      title: _('debug_menu_title', '🐞 BrowseChart 调试工具'),
       contexts: ['action'] // 仅在扩展图标的右键菜单中显示
     });
 

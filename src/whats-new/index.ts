@@ -6,7 +6,7 @@ import { WHATS_NEW_VERSION } from '../lib/whats-new.js';
 
 const popup = new URLSearchParams(location.search).has('popup');
 document.documentElement.classList.toggle('popup', popup);
-document.getElementById('whats-new-version')!.textContent = `Navigraph ${WHATS_NEW_VERSION}`;
+document.getElementById('whats-new-version')!.textContent = `BrowseChart ${WHATS_NEW_VERSION}`;
 
 const button = document.querySelector<HTMLButtonElement>('#whats-new-continue')!;
 const status = document.getElementById('whats-new-status')!;
@@ -17,8 +17,8 @@ button.addEventListener('click', async () => {
     await sendToBackground('acknowledgeWhatsNew');
     if (popup) window.close();
   } catch (error) {
-    console.error('Unable to open Navigraph from the update announcement', error);
-    status.textContent = _('whats_new_continue_failed', '无法打开 Navigraph，请重试。');
+    console.error('Unable to open BrowseChart from the update announcement', error);
+    status.textContent = _('whats_new_continue_failed', '无法打开 BrowseChart，请重试。');
   } finally {
     button.disabled = false;
   }

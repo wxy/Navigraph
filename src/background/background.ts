@@ -47,7 +47,7 @@ chrome.alarms.onAlarm.addListener(alarm => {
 async function initialize(): Promise<void> {
   recordingHealth.start();
   try {
-    logger.log(_('background_startup_begin', 'Navigraph 后台脚本启动'));
+    logger.log(_('background_startup_begin', 'BrowseChart 后台脚本启动'));
     logger.log(_('background_init_start', '初始化后台服务...'));
 
     // 1. 首先创建消息服务实例
@@ -114,11 +114,11 @@ async function initialize(): Promise<void> {
     });
     backgroundReady(() => navigationManager.persistState());
 
-    logger.log(_('background_init_complete', '导航图谱后台初始化成功'));
+    logger.log(_('background_init_complete', 'BrowseChart 后台初始化成功'));
   } catch (error) {
     recordingHealth.failed();
     backgroundFailed(error);
-    logger.error(_('background_init_failed', '导航图谱后台初始化失败'), error);
+    logger.error(_('background_init_failed', 'BrowseChart 后台初始化失败'), error);
   }
 }
 
