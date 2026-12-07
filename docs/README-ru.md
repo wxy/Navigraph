@@ -89,14 +89,14 @@ BrowseChart предоставляет два взаимодополняющих
 
 ### Локальная разработка и сборка
 
-1. Клонируйте репозиторий: `git clone https://github.com/wxy/Navigraph.git`
+1. Клонируйте репозиторий: `git clone https://github.com/wxy/BrowseChart.git`
 2. Установите зависимости: `npm install`
 3. Сборка: `npm run build`
 4. Загрузите неупакованное расширение в Chrome (`chrome://extensions/`) и выберите каталог `dist`
 
 ### Проблемы и контакт
 
-Сообщайте об ошибках или запросах функций в GitHub Issues: https://github.com/wxy/Navigraph/issues
+Сообщайте об ошибках или запросах функций в GitHub Issues: https://github.com/wxy/BrowseChart/issues
 
 ### Руководство по вкладу
 

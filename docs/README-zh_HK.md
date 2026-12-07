@@ -89,14 +89,14 @@ BrowseChart 提供兩種互補視圖：樹形圖和瀑布圖。
 
 ### 本地開發與建置
 
-1. 複製倉庫：`git clone https://github.com/wxy/Navigraph.git`
+1. 複製倉庫：`git clone https://github.com/wxy/BrowseChart.git`
 2. 安裝依賴：`npm install`
 3. 建置：`npm run build`
 4. 在 Chrome (`chrome://extensions/`) 載入未封裝擴充，選擇 `dist` 目錄。
 
 ### 議題與聯絡
 
-在 GitHub Issues 提交 Bug 或功能請求： https://github.com/wxy/Navigraph/issues
+在 GitHub Issues 提交 Bug 或功能請求： https://github.com/wxy/BrowseChart/issues
 
 ### 貢獻指南
 

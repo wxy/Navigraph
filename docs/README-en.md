@@ -89,14 +89,14 @@ Major changes since v1.1.0:
 
 ### Local Development and Build
 
-1. Clone the repository: `git clone https://github.com/wxy/Navigraph.git`
+1. Clone the repository: `git clone https://github.com/wxy/BrowseChart.git`
 2. Install dependencies: `npm install`
 3. Build: `npm run build`
 4. Load the unpacked extension in Chrome (`chrome://extensions/`) and select the `dist` directory
 
 ### Issues and Contact
 
-Submit bugs or feature requests on GitHub Issues: https://github.com/wxy/Navigraph/issues
+Submit bugs or feature requests on GitHub Issues: https://github.com/wxy/BrowseChart/issues
 
 ### Contribution Guidelines
 

@@ -89,14 +89,14 @@ BrowseChart: 可视化浏览历史记录
 
 ### 本地开发与构建
 
-1. 克隆仓库：`git clone https://github.com/wxy/Navigraph.git`
+1. 克隆仓库：`git clone https://github.com/wxy/BrowseChart.git`
 2. 安装依赖：`npm install`
 3. 构建：`npm run build`
 4. 在 Chrome (`chrome://extensions/`) 中加载未打包扩展，选择 `dist` 目录。
 
 ### 议题与联系
 
-在 GitHub Issues 提交 Bug 或功能请求： https://github.com/wxy/Navigraph/issues
+在 GitHub Issues 提交 Bug 或功能请求： https://github.com/wxy/BrowseChart/issues
 
 ### 贡献指南
 

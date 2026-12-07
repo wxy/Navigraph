@@ -89,14 +89,14 @@ v1.1.0 이후 주요 변경 사항:
 
 ### 로컬 개발 및 빌드
 
-1. 리포지토리를 클론: `git clone https://github.com/wxy/Navigraph.git`
+1. 리포지토리를 클론: `git clone https://github.com/wxy/BrowseChart.git`
 2. 종속성 설치: `npm install`
 3. 빌드: `npm run build`
 4. Chrome (`chrome://extensions/`)에서 미패키지 확장 프로그램을 로드하고, `dist` 디렉토리를 선택
 
 ### 이슈 및 연락처
 
-GitHub Issues에서 버그 또는 기능 요청 제출: https://github.com/wxy/Navigraph/issues
+GitHub Issues에서 버그 또는 기능 요청 제출: https://github.com/wxy/BrowseChart/issues
 
 ### 기여 가이드라인
 

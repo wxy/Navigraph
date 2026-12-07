@@ -209,7 +209,7 @@ async function openHelp(): Promise<void> {
     logger.log(_('options_help_opening', '正在打开帮助文档'), readmeFilePath);
 
     // 构建GitHub仓库中文档的URL
-    const githubRepoUrl = 'https://github.com/wxy/Navigraph/blob/master/';
+    const githubRepoUrl = 'https://github.com/wxy/BrowseChart/blob/master/';
     const githubDocUrl = githubRepoUrl + readmeFilePath;
 
     // 打开新标签页显示GitHub上的README
